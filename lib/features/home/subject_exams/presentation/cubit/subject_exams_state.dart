@@ -7,6 +7,6 @@ part 'subject_exams_state.freezed.dart';
 @freezed
 abstract class SubjectExamsState with _$SubjectExamsState {
   const factory SubjectExamsState({
-    required BaseState<ExamEntity> examState,
+     BaseState<List<ExamEntity>>? examState,
   }) = _SubjectExamsState;
 }

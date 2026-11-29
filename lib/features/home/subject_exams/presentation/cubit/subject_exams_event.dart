@@ -1,5 +1,9 @@
 sealed class SubjectExamsEvent {}
 
-final class GetSubjectExamsEvent extends SubjectExamsEvent {
-  GetSubjectExamsEvent();
+class GetSubjectExamsEvent extends SubjectExamsEvent {
+  final String subjectId;
+
+  GetSubjectExamsEvent({
+    required this.subjectId,
+  });
 }

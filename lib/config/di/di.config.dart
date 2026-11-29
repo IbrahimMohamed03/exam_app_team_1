@@ -61,8 +61,10 @@ import '../../features/home/subject_exams/data/repositories/subject_exams_reposi
     as _i516;
 import '../../features/home/subject_exams/domain/repositories/subject_exams_repository.dart'
     as _i171;
-import '../../features/home/subject_exams/domain/usecases/get_one_subject_usecase.dart'
-    as _i437;
+import '../../features/home/subject_exams/domain/usecases/get_subject_exams_usecase.dart'
+    as _i158;
+import '../../features/home/subject_exams/presentation/cubit/subject_exams_view_model.dart'
+    as _i697;
 import '../dio/auth_interceptor.dart' as _i839;
 import '../dio/dio.dart' as _i889;
 
@@ -133,8 +135,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i171.SubjectExamsRepository>(
       () => _i516.SubjectExamsRepositoryImp(gh<_i852.SubjectExamsDataSource>()),
     );
-    gh.lazySingleton<_i437.GetOneSubjectUsecase>(
-      () => _i437.GetOneSubjectUsecase(gh<_i171.SubjectExamsRepository>()),
+    gh.lazySingleton<_i158.GetSubjectExamsUsecase>(
+      () => _i158.GetSubjectExamsUsecase(gh<_i171.SubjectExamsRepository>()),
     );
     gh.factory<_i344.ForgotPasswordCubit>(
       () => _i344.ForgotPasswordCubit(
@@ -145,6 +147,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i128.GetSubjectsUsecase>(
       () => _i128.GetSubjectsUsecase(gh<_i1007.HomeRepository>()),
+    );
+    gh.factory<_i697.SubjectExamsCubit>(
+      () => _i697.SubjectExamsCubit(gh<_i158.GetSubjectExamsUsecase>()),
     );
     gh.factory<_i22.SplashCubit>(
       () => _i22.SplashCubit(gh<_i724.CheckLoginStatusUsecase>()),

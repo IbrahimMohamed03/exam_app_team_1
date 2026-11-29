@@ -14,6 +14,6 @@ part 'subject_exams_api_client.g.dart';
 abstract class SubjectExamsApiClient {
   @factoryMethod
   factory SubjectExamsApiClient(Dio dio) = _SubjectExamsApiClient;
-  @GET('${AppEndpoints.getExams}/{id}')
-Future<ExamResponse> getExamsBySubject(@Path('id') String subjectId);
+  @GET(AppEndpoints.getExams)
+Future<ExamResponse> getExamsBySubject( @Query('subject') String subjectId,);
 }

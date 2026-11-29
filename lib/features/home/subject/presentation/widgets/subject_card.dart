@@ -1,7 +1,10 @@
 
+import 'package:exam_app_team_1/config/routing/args/subject_exams_arguments.dart';
+import 'package:exam_app_team_1/config/routing/routes.dart';
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
 import 'package:exam_app_team_1/config/entities/subject_entity.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class SubjectCard extends StatelessWidget {
   const SubjectCard({super.key, required this.subject});
@@ -12,7 +15,14 @@ class SubjectCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context).textTheme;
 
-    return Container(
+    return InkWell(
+      onTap: (){
+        context.push(
+          Routes.subjectExams,
+          extra: SubjectExamsArgs(subjectId: subject.id, subjectName: subject.name)
+          );
+      },
+      child: Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(
         horizontal: 14,
@@ -60,6 +70,7 @@ class SubjectCard extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
   }
 }
