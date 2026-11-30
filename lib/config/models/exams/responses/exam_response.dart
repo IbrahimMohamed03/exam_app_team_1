@@ -1,6 +1,6 @@
-import 'package:exam_app_team_1/features/home/subject_exams/data/models/exams/exam.dart';
+import 'package:exam_app_team_1/config/models/exams/exam.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:exam_app_team_1/config/models/metadata_model.dart';
+import 'package:exam_app_team_1/config/models/metadata/metadata_model.dart';
 
 part 'exam_response.freezed.dart';
 part 'exam_response.g.dart';

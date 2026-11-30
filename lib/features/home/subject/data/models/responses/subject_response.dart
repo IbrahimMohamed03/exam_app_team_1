@@ -1,4 +1,4 @@
-import 'package:exam_app_team_1/config/models/metadata_model.dart';
+import 'package:exam_app_team_1/config/models/metadata/metadata_model.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/data/models/subject.dart';
 
 import 'package:flutter/cupertino.dart';

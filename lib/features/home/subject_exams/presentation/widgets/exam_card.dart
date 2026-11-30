@@ -29,11 +29,7 @@ class ExamCard extends StatelessWidget {
         child: Row(
           children: [
             // Exam Icon
-            Icon(
-              Icons.analytics_outlined,
-              size: context.screenWidth * 0.15,
-              color: AppColors.textSecondary,
-            ),
+            Image.asset("Exam_img.png"),
 
             SizedBox(width: context.screenWidth * 0.04),
 
@@ -75,7 +71,7 @@ class ExamCard extends StatelessWidget {
 
                   // Subject
                   Text(
-                    exam.subject,
+                    exam.active? "Active":"Not active",
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: AppColors.subjectNameColor,
                       fontWeight: FontWeight.w500,

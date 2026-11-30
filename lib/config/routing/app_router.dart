@@ -1,4 +1,5 @@
 import 'package:exam_app_team_1/config/di/di.dart';
+import 'package:exam_app_team_1/config/routing/args/start_exam_arguments.dart';
 import 'package:exam_app_team_1/config/routing/args/subject_exams_arguments.dart' show SubjectExamsArgs;
 import 'package:exam_app_team_1/config/routing/routes.dart';
 import 'package:exam_app_team_1/core/nav_bar/main_screen.dart';
@@ -12,6 +13,7 @@ import 'package:exam_app_team_1/features/auth/presentation/screens/reset_passwor
 import 'package:exam_app_team_1/features/auth/presentation/screens/splash_screen.dart';
 import 'package:exam_app_team_1/features/auth/presentation/screens/verification_code_screen.dart';
 import 'package:exam_app_team_1/features/fake_profile_screen.dart';
+import 'package:exam_app_team_1/features/home/start_exam/screens/start_exam_screen.dart';
 import 'package:exam_app_team_1/features/home/subject/presentation/cubit/home_events.dart';
 import 'package:exam_app_team_1/features/home/subject/presentation/cubit/home_view_model.dart';
 import 'package:exam_app_team_1/features/home/subject/presentation/screens/home_view.dart';
@@ -48,6 +50,15 @@ class AppRouter {
           child: const RegisterScreen(),
         ),
       ),
+
+      GoRoute(
+        
+        path:  Routes.startExam,
+        builder: (context,state){
+          final args = state.extra as StartExamArguments;
+          return  StartExamScreen(subjectName: args.subjectName,exam: args.exam,);
+        } 
+        ),
 
 
       ShellRoute(
@@ -106,8 +117,7 @@ class AppRouter {
      create: (_)=>getIt<SubjectExamsCubit>()..onEvent(GetSubjectExamsEvent(subjectId: args.subjectId,)),
         child: SubjectExamsScreen(subjectName: args.subjectName,),);
       }
-       
-        )
+        ),
       
     ],
   );
