@@ -59,7 +59,7 @@ return Scaffold(
               // Exam title and duration
               Row(
                 children: [
-                 Image.asset("Exam_img.png"),
+                // Image.asset("Exam_img.png"),
 
                   SizedBox(width: width * 0.025),
 
@@ -127,26 +127,7 @@ return Scaffold(
               SizedBox(height: height * 0.018),
 
               // Instructions
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: const [
-                      InstructionItem(
-                        text: 'Lorem ipsum dolor sit amet consectetur.',
-                      ),
-                      InstructionItem(
-                        text: 'Lorem ipsum dolor sit amet consectetur.',
-                      ),
-                      InstructionItem(
-                        text: 'Lorem ipsum dolor sit amet consectetur.',
-                      ),
-                      InstructionItem(
-                        text: 'Lorem ipsum dolor sit amet consectetur.',
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+            //TODO Instructions
 
               // Start button
               Padding(
