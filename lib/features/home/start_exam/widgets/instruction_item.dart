@@ -1,4 +1,3 @@
-
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
 import 'package:exam_app_team_1/core/constants/media_query.dart';
 import 'package:flutter/material.dart';
@@ -33,6 +32,7 @@ class InstructionItem extends StatelessWidget {
               color: AppColors.textSecondary,
             ),
           ),
+
 
           SizedBox(width: width * 0.025),
 
