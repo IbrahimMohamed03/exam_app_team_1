@@ -1,6 +1,4 @@
-
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
-import 'package:exam_app_team_1/features/home/start_exam/widgets/instruction_item.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/domain/entities/exam_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';

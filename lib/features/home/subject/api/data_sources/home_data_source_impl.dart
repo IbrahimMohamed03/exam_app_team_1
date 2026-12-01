@@ -12,8 +12,8 @@ class HomeDataSourceImp implements HomeDataSource {
   HomeDataSourceImp(this.homeApiClient);
 
   @override
-  Future<BaseResponse<SubjectResponse>> getAllSubjects() {
-    return safeCall(() => homeApiClient.getAllSubjects());
+  Future<BaseResponse<SubjectResponse>> getAllSubjects({required int page,required int limit}) {
+    return safeCall(() => homeApiClient.getAllSubjects(page: page, limit: limit));
   }
 
 
