@@ -9,4 +9,5 @@ class Routes {
   static const String profile = '/Profile';
   static const String subjectExams = '/SubjectExams';
   static const String startExam = '/StartExam';
+  static const String examScreen = '/ExamScreen';
 }

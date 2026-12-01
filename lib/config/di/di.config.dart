@@ -51,6 +51,8 @@ import '../../features/home/questions/domain/usecases/get_exam_questions_usecase
     as _i189;
 import '../../features/home/questions/domain/usecases/submit_exam_answers_usecase.dart'
     as _i751;
+import '../../features/home/questions/presentation/cubit/exam_cubit.dart'
+    as _i117;
 import '../../features/home/subject/api/api_clients/home_api_client.dart'
     as _i943;
 import '../../features/home/subject/api/data_sources/home_data_source_impl.dart'
@@ -176,6 +178,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i128.GetSubjectsUsecase>(
       () => _i128.GetSubjectsUsecase(gh<_i1007.HomeRepository>()),
+    );
+    gh.factory<_i117.ExamCubit>(
+      () => _i117.ExamCubit(
+        gh<_i189.GetExamQuestionsUseCase>(),
+        gh<_i751.SubmitExamAnswersUseCase>(),
+      ),
     );
     gh.factory<_i697.SubjectExamsCubit>(
       () => _i697.SubjectExamsCubit(gh<_i158.GetSubjectExamsUsecase>()),

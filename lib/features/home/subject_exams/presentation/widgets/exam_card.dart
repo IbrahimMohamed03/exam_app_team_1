@@ -29,7 +29,7 @@ class ExamCard extends StatelessWidget {
         child: Row(
           children: [
             // Exam Icon
-            Image.asset("Exam_img.png"),
+            // Image.asset("Exam_img.png"),
 
             SizedBox(width: context.screenWidth * 0.04),
 

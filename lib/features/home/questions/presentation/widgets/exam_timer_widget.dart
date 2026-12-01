@@ -1,0 +1,46 @@
+import 'package:exam_app_team_1/core/constants/app_colors.dart';
+import 'package:flutter/material.dart';
+
+class ExamTimerWidget extends StatelessWidget {
+  final int remainingSeconds;
+
+  const ExamTimerWidget({
+    super.key,
+    required this.remainingSeconds,
+  });
+
+  String _formatTime(int seconds) {
+    if (seconds <= 0) return "00:00";
+    final minutes = seconds ~/ 60;
+    final remaining = seconds % 60;
+    final minStr = minutes.toString().padLeft(2, '0');
+    final secStr = remaining.toString().padLeft(2, '0');
+    return "$minStr:$secStr";
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isLowTime = remainingSeconds <= 60;
+    final timerColor = isLowTime ? AppColors.error : AppColors.success;
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          Icons.alarm,
+          color: timerColor,
+          size: 20,
+        ),
+        const SizedBox(width: 4),
+        Text(
+          _formatTime(remainingSeconds),
+          style: TextStyle(
+            color: timerColor,
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
+          ),
+        ),
+      ],
+    );
+  }
+}
