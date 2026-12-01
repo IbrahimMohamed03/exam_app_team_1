@@ -18,6 +18,7 @@ import 'package:exam_app_team_1/features/fake_profile_screen.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/cubit/exam_cubit.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/cubit/exam_events.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/screens/exam_screen.dart';
+import 'package:exam_app_team_1/features/home/questions/presentation/screens/score_placeholder_screen.dart';
 import 'package:exam_app_team_1/features/home/start_exam/screens/start_exam_screen.dart';
 import 'package:exam_app_team_1/features/home/subject/presentation/cubit/home_events.dart';
 import 'package:exam_app_team_1/features/home/subject/presentation/cubit/home_view_model.dart';
@@ -78,6 +79,10 @@ class AppRouter {
             child: ExamScreen(examTitle: args.examTitle),
           );
         },
+      ),
+      GoRoute(
+        path: Routes.score,
+        builder: (context, state) => const ScorePlaceholderScreen(),
       ),
       ShellRoute(
         builder: (context, state, child) => BlocProvider(

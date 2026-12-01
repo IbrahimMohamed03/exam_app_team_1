@@ -1,3 +1,4 @@
+import 'package:exam_app_team_1/config/routing/routes.dart';
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
 import 'package:exam_app_team_1/core/constants/media_query.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
@@ -9,6 +10,7 @@ import 'package:exam_app_team_1/features/home/questions/presentation/widgets/exa
 import 'package:exam_app_team_1/features/home/questions/presentation/widgets/exam_progress_bar.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/widgets/exam_timer_widget.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/widgets/exit_exam_dialog.dart';
+import 'package:exam_app_team_1/features/home/questions/presentation/widgets/time_out_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -75,12 +77,18 @@ class ExamScreen extends StatelessWidget {
           ],
         ),
         body: BlocConsumer<ExamCubit, ExamState>(
+          listenWhen: (previous, current) =>
+              !previous.isTimeOut && current.isTimeOut,
           listener: (context, state) {
             if (state.isTimeOut) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text(UiStrings.TimeOut),
-                  backgroundColor: AppColors.error,
+              showDialog(
+                context: context,
+                barrierDismissible: false,
+                builder: (dialogContext) => TimeOutDialog(
+                  onViewScore: () {
+                    Navigator.of(dialogContext).pop();
+                    context.go(Routes.score);
+                  },
                 ),
               );
             }
@@ -109,7 +117,7 @@ class ExamScreen extends StatelessWidget {
                       const SizedBox(height: 16),
                       ElevatedButton(
                         onPressed: () {
-                          // Trigger reload using exam arguments
+
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,
