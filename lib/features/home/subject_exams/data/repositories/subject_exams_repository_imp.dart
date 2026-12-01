@@ -1,5 +1,6 @@
 
 import 'package:exam_app_team_1/config/base_response/base_rsponse.dart';
+import 'package:exam_app_team_1/core/utils/safe_call.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/data/data_sources/subject_exams_data_source.dart';
 import 'package:exam_app_team_1/config/models/exams/responses/exam_response.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/data/models/responses/one_subject_response.dart';
@@ -16,7 +17,7 @@ class SubjectExamsRepositoryImp implements SubjectExamsRepository{
 
   @override
   Future<BaseResponse<List<ExamEntity>>> getExamsBySubject(String subjectId)async {
-    final response = await subjectExamsDataSource.getExamsBySubject(subjectId);
+    final response = await safeApiCall(()=>subjectExamsDataSource.getExamsBySubject(subjectId));
     switch(response){
 
       case SuccessBaseResponse<ExamResponse>():
