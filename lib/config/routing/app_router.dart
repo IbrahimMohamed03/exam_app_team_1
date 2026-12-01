@@ -18,7 +18,7 @@ import 'package:exam_app_team_1/features/fake_profile_screen.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/cubit/exam_cubit.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/cubit/exam_events.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/screens/exam_screen.dart';
-import 'package:exam_app_team_1/features/home/questions/presentation/screens/score_placeholder_screen.dart';
+import 'package:exam_app_team_1/features/home/questions/presentation/screens/score_screen.dart';
 import 'package:exam_app_team_1/features/home/start_exam/screens/start_exam_screen.dart';
 import 'package:exam_app_team_1/features/home/subject/presentation/cubit/home_events.dart';
 import 'package:exam_app_team_1/features/home/subject/presentation/cubit/home_view_model.dart';
@@ -76,13 +76,26 @@ class AppRouter {
                 examId: args.examId,
                 durationMinutes: args.durationMinutes,
               )),
-            child: ExamScreen(examTitle: args.examTitle),
+            child: ExamScreen(
+              examId: args.examId,
+              durationMinutes: args.durationMinutes,
+              examTitle: args.examTitle,
+            ),
           );
         },
       ),
       GoRoute(
         path: Routes.score,
-        builder: (context, state) => const ScorePlaceholderScreen(),
+        builder: (context, state) {
+          final cubit = state.extra as ExamCubit?;
+          if (cubit != null) {
+            return BlocProvider.value(
+              value: cubit,
+              child: const ScoreScreen(),
+            );
+          }
+          return const ScoreScreen();
+        },
       ),
       ShellRoute(
         builder: (context, state, child) => BlocProvider(

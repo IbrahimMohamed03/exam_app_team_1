@@ -7,8 +7,8 @@ part 'questions_response.g.dart';
 @Freezed(makeCollectionsUnmodifiable: false)
 abstract class QuestionsResponse with _$QuestionsResponse {
   const factory QuestionsResponse({
-    @JsonKey(name: "message") required String message,
-    @JsonKey(name: "questions") required List<QuestionModel> questions,
+    @JsonKey(name: "message") String? message,
+    @JsonKey(name: "questions") @Default([]) List<QuestionModel> questions,
   }) = _QuestionsResponse;
 
   factory QuestionsResponse.fromJson(Map<String, dynamic> json) =>

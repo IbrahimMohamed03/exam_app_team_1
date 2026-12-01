@@ -26,12 +26,13 @@ class ExamTimerWidget extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(
-          Icons.alarm,
+        Image.asset(
+          'assets/images/image_rang.png',
+          width: 18,
+          height: 18,
           color: timerColor,
-          size: 20,
         ),
-        const SizedBox(width: 4),
+        const SizedBox(width: 6),
         Text(
           _formatTime(remainingSeconds),
           style: TextStyle(

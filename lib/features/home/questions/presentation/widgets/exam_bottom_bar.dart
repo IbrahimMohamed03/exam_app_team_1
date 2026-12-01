@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 class ExamBottomBar extends StatelessWidget {
   final int currentIndex;
   final int totalQuestions;
+  final bool isLoadingSubmit;
   final VoidCallback onBack;
   final VoidCallback onNext;
 
@@ -12,6 +13,7 @@ class ExamBottomBar extends StatelessWidget {
     super.key,
     required this.currentIndex,
     required this.totalQuestions,
+    this.isLoadingSubmit = false,
     required this.onBack,
     required this.onNext,
   });
@@ -30,7 +32,7 @@ class ExamBottomBar extends StatelessWidget {
               child: SizedBox(
                 height: 48,
                 child: OutlinedButton(
-                  onPressed: onBack,
+                  onPressed: isLoadingSubmit ? null : onBack,
                   style: OutlinedButton.styleFrom(
                     side: const BorderSide(color: AppColors.primary),
                     shape: RoundedRectangleBorder(
@@ -57,21 +59,30 @@ class ExamBottomBar extends StatelessWidget {
             child: SizedBox(
               height: 48,
               child: ElevatedButton(
-                onPressed: onNext,
+                onPressed: isLoadingSubmit ? null : onNext,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                child: Text(
-                  isLastQuestion ? UiStrings.Finish : UiStrings.Next,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                child: isLoadingSubmit
+                    ? const SizedBox(
+                        height: 22,
+                        width: 22,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : Text(
+                        isLastQuestion ? UiStrings.Finish : UiStrings.Next,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
               ),
             ),
           ),

@@ -13,8 +13,8 @@ abstract class QuestionModel with _$QuestionModel {
     @JsonKey(name: "answers") required List<AnswerModel> answers,
     @JsonKey(name: "type") String? type,
     @JsonKey(name: "correct") String? correct,
-    @JsonKey(name: "subject") String? subject,
-    @JsonKey(name: "exam") String? exam,
+    @JsonKey(name: "subject") dynamic subject,
+    @JsonKey(name: "exam") dynamic exam,
   }) = _QuestionModel;
 
   factory QuestionModel.fromJson(Map<String, dynamic> json) =>
@@ -38,14 +38,28 @@ extension QuestionModelMapper on QuestionModel {
   }
 
   QuestionEntity toDomain() {
+    String? parsedSubject;
+    if (subject is Map && subject['name'] != null) {
+      parsedSubject = subject['name'].toString();
+    } else if (subject is String) {
+      parsedSubject = subject;
+    }
+
+    String? parsedExam;
+    if (exam is Map && exam['title'] != null) {
+      parsedExam = exam['title'].toString();
+    } else if (exam is String) {
+      parsedExam = exam;
+    }
+
     return QuestionEntity(
       id: id,
       question: question,
       answers: answers.map((a) => a.toDomain()).toList(),
       questionType: derivedQuestionType,
       correct: correct,
-      subject: subject,
-      exam: exam,
+      subject: parsedSubject,
+      exam: parsedExam,
     );
   }
 }

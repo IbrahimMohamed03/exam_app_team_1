@@ -16,10 +16,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class ExamScreen extends StatelessWidget {
+  final String examId;
+  final int durationMinutes;
   final String examTitle;
 
   const ExamScreen({
     super.key,
+    required this.examId,
+    required this.durationMinutes,
     required this.examTitle,
   });
 
@@ -64,8 +68,14 @@ class ExamScreen extends StatelessWidget {
           ),
           actions: [
             BlocBuilder<ExamCubit, ExamState>(
-              buildWhen: (p, c) => p.remainingSeconds != c.remainingSeconds,
               builder: (context, state) {
+                final questionsState = state.questionsState;
+                if (questionsState.isLoading ||
+                    questionsState.errMsg != null ||
+                    state.questions.isEmpty) {
+                  return const SizedBox.shrink();
+                }
+
                 return Padding(
                   padding: const EdgeInsets.only(right: 16.0),
                   child: ExamTimerWidget(
@@ -78,8 +88,10 @@ class ExamScreen extends StatelessWidget {
         ),
         body: BlocConsumer<ExamCubit, ExamState>(
           listenWhen: (previous, current) =>
-              !previous.isTimeOut && current.isTimeOut,
+              (!previous.isTimeOut && current.isTimeOut) ||
+              (previous.result == null && current.result != null),
           listener: (context, state) {
+            final cubit = context.read<ExamCubit>();
             if (state.isTimeOut) {
               showDialog(
                 context: context,
@@ -87,10 +99,12 @@ class ExamScreen extends StatelessWidget {
                 builder: (dialogContext) => TimeOutDialog(
                   onViewScore: () {
                     Navigator.of(dialogContext).pop();
-                    context.go(Routes.score);
+                    context.go(Routes.score, extra: cubit);
                   },
                 ),
               );
+            } else if (state.result != null) {
+              context.go(Routes.score, extra: cubit);
             }
           },
           builder: (context, state) {
@@ -117,7 +131,12 @@ class ExamScreen extends StatelessWidget {
                       const SizedBox(height: 16),
                       ElevatedButton(
                         onPressed: () {
-
+                          context.read<ExamCubit>().onEvent(
+                                LoadQuestionsEvent(
+                                  examId: examId,
+                                  durationMinutes: durationMinutes,
+                                ),
+                              );
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,
@@ -191,6 +210,7 @@ class ExamScreen extends StatelessWidget {
                 ExamBottomBar(
                   currentIndex: state.currentIndex,
                   totalQuestions: state.questions.length,
+                  isLoadingSubmit: state.submitState.isLoading,
                   onBack: () {
                     context.read<ExamCubit>().onEvent(BackQuestionEvent());
                   },
