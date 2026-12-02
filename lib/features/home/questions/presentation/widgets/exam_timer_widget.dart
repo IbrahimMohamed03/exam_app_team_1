@@ -1,5 +1,6 @@
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:exam_app_team_1/core/constants/image_paths.dart';
 
 class ExamTimerWidget extends StatelessWidget {
   final int remainingSeconds;
@@ -27,7 +28,7 @@ class ExamTimerWidget extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Image.asset(
-          'assets/images/image_rang.png',
+          AssetImages.imageRang,
           width: 18,
           height: 18,
           color: timerColor,

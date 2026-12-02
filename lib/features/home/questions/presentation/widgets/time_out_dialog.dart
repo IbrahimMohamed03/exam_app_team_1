@@ -1,6 +1,7 @@
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
 import 'package:flutter/material.dart';
+import 'package:exam_app_team_1/core/constants/image_paths.dart';
 
 class TimeOutDialog extends StatelessWidget {
   final VoidCallback onViewScore;
@@ -25,7 +26,7 @@ class TimeOutDialog extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Image.asset(
-                'assets/images/sand-clock .png',
+                AssetImages.PrsandClock,
                 width: 60,
                 height: 60,
                 fit: BoxFit.contain,
