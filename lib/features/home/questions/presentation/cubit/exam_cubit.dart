@@ -13,15 +13,15 @@ import 'package:injectable/injectable.dart';
 
 @Injectable()
 class ExamCubit extends Cubit<ExamState> {
-  final GetExamQuestionsUseCase getExamQuestionsUseCase;
-  final SubmitExamAnswersUseCase submitExamAnswersUseCase;
+  final GetExamQuestionsUseCase _getExamQuestionsUseCase;
+  final SubmitExamAnswersUseCase _submitExamAnswersUseCase;
 
   Timer? _timer;
   int _initialDurationMinutes = 0;
 
   ExamCubit(
-    this.getExamQuestionsUseCase,
-    this.submitExamAnswersUseCase,
+    this._getExamQuestionsUseCase,
+    this._submitExamAnswersUseCase,
   ) : super(const ExamState());
 
   Future<void> onEvent(ExamEvents event) async {
@@ -68,9 +68,10 @@ class ExamCubit extends Cubit<ExamState> {
       isTimeOut: false,
       isFinished: false,
       result: null,
+      submitState: const BaseState(),
     ));
 
-    final response = await getExamQuestionsUseCase(examId);
+    final response = await _getExamQuestionsUseCase(examId);
 
     switch (response) {
       case SuccessBaseResponse<List<QuestionEntity>>():
@@ -120,11 +121,14 @@ class ExamCubit extends Cubit<ExamState> {
     }
   }
 
-  void _selectAnswer(String questionId, String answerKey, QuestionType questionType) {
-    // Lock answer selection if finished or timed out
-    if (state.isFinished || state.isTimeOut) return;
+  void _selectAnswer(
+      String questionId, String answerKey, QuestionType questionType) {
+    if (state.isFinished || state.isTimeOut || state.submitState.isLoading) {
+      return;
+    }
 
-    final currentSelected = List<String>.from(state.selectedAnswers[questionId] ?? []);
+    final currentSelected =
+        List<String>.from(state.selectedAnswers[questionId] ?? []);
 
     if (questionType == QuestionType.singleChoice) {
       currentSelected.clear();
@@ -148,7 +152,9 @@ class ExamCubit extends Cubit<ExamState> {
   }
 
   Future<void> _nextQuestion() async {
-    if (state.isFinished || state.isTimeOut) return;
+    if (state.isFinished || state.isTimeOut || state.submitState.isLoading) {
+      return;
+    }
 
     if (state.currentIndex < state.questions.length - 1) {
       emit(state.copyWith(currentIndex: state.currentIndex + 1));
@@ -158,7 +164,9 @@ class ExamCubit extends Cubit<ExamState> {
   }
 
   void _backQuestion() {
-    if (state.isFinished || state.isTimeOut) return;
+    if (state.isFinished || state.isTimeOut || state.submitState.isLoading) {
+      return;
+    }
 
     if (state.currentIndex > 0) {
       emit(state.copyWith(currentIndex: state.currentIndex - 1));
@@ -166,12 +174,11 @@ class ExamCubit extends Cubit<ExamState> {
   }
 
   Future<void> _finishExam() async {
-    if (state.isFinished) return;
+    if (state.isFinished || state.submitState.isLoading) return;
 
     _timer?.cancel();
 
     emit(state.copyWith(
-      isFinished: true,
       submitState: const BaseState(isLoading: true),
     ));
 
@@ -185,19 +192,20 @@ class ExamCubit extends Cubit<ExamState> {
     }).toList();
 
     final request = CheckAnswersRequest(answers: answerInputs);
-    final response = await submitExamAnswersUseCase(request);
+    final response = await _submitExamAnswersUseCase(request);
 
     switch (response) {
       case SuccessBaseResponse<ExamResultEntity>():
         emit(state.copyWith(
+          isFinished: true,
           submitState: BaseState(data: response.data),
           result: response.data,
         ));
 
       case ErrorBaseResponse<ExamResultEntity>():
-        // Fallback local score calculation if API error occurs
         final localResult = _computeLocalResult();
         emit(state.copyWith(
+          isFinished: true,
           submitState: BaseState(data: localResult),
           result: localResult,
         ));
@@ -208,7 +216,9 @@ class ExamCubit extends Cubit<ExamState> {
     int correctCount = 0;
     for (final q in state.questions) {
       final selected = state.selectedAnswers[q.id] ?? [];
-      if (selected.isNotEmpty && q.correct != null && selected.contains(q.correct)) {
+      if (selected.isNotEmpty &&
+          q.correct != null &&
+          selected.contains(q.correct)) {
         correctCount++;
       }
     }
