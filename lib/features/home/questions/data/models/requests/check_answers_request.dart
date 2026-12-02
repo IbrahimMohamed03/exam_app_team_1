@@ -1,25 +1,36 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:json_annotation/json_annotation.dart';
 
-part 'check_answers_request.freezed.dart';
 part 'check_answers_request.g.dart';
 
-@Freezed(makeCollectionsUnmodifiable: false)
-abstract class QuestionAnswerInput with _$QuestionAnswerInput {
-  const factory QuestionAnswerInput({
-    @JsonKey(name: "questionId") required String questionId,
-    @JsonKey(name: "correct") required String correctKey,
-  }) = _QuestionAnswerInput;
+@JsonSerializable()
+class QuestionAnswerInput {
+  @JsonKey(name: "questionId")
+  final String questionId;
+  @JsonKey(name: "correct")
+  final String correctKey;
+
+  const QuestionAnswerInput({
+    required this.questionId,
+    required this.correctKey,
+  });
 
   factory QuestionAnswerInput.fromJson(Map<String, dynamic> json) =>
       _$QuestionAnswerInputFromJson(json);
+
+  Map<String, dynamic> toJson() => _$QuestionAnswerInputToJson(this);
 }
 
-@Freezed(makeCollectionsUnmodifiable: false)
-abstract class CheckAnswersRequest with _$CheckAnswersRequest {
-  const factory CheckAnswersRequest({
-    @JsonKey(name: "answers") required List<QuestionAnswerInput> answers,
-  }) = _CheckAnswersRequest;
+@JsonSerializable()
+class CheckAnswersRequest {
+  @JsonKey(name: "answers")
+  final List<QuestionAnswerInput> answers;
+
+  const CheckAnswersRequest({
+    required this.answers,
+  });
 
   factory CheckAnswersRequest.fromJson(Map<String, dynamic> json) =>
       _$CheckAnswersRequestFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CheckAnswersRequestToJson(this);
 }

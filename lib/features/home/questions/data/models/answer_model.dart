@@ -1,21 +1,25 @@
 import 'package:exam_app_team_1/features/home/questions/domain/entities/answer_entity.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:json_annotation/json_annotation.dart';
 
-part 'answer_model.freezed.dart';
 part 'answer_model.g.dart';
 
-@Freezed(makeCollectionsUnmodifiable: false)
-abstract class AnswerModel with _$AnswerModel {
-  const factory AnswerModel({
-    @JsonKey(name: "answer") required String answer,
-    @JsonKey(name: "key") required String key,
-  }) = _AnswerModel;
+@JsonSerializable()
+class AnswerModel {
+  @JsonKey(name: "answer")
+  final String answer;
+  @JsonKey(name: "key")
+  final String key;
+
+  const AnswerModel({
+    required this.answer,
+    required this.key,
+  });
 
   factory AnswerModel.fromJson(Map<String, dynamic> json) =>
       _$AnswerModelFromJson(json);
-}
 
-extension AnswerModelMapper on AnswerModel {
+  Map<String, dynamic> toJson() => _$AnswerModelToJson(this);
+
   AnswerEntity toDomain() {
     return AnswerEntity(
       answer: answer,
