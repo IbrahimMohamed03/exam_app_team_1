@@ -1,27 +1,41 @@
 import 'package:exam_app_team_1/features/home/questions/data/models/answer_model.dart';
 import 'package:exam_app_team_1/features/home/questions/domain/entities/question_entity.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:json_annotation/json_annotation.dart';
 
-part 'question_model.freezed.dart';
 part 'question_model.g.dart';
 
-@Freezed(makeCollectionsUnmodifiable: false)
-abstract class QuestionModel with _$QuestionModel {
-  const factory QuestionModel({
-    @JsonKey(name: "_id") required String id,
-    @JsonKey(name: "question") required String question,
-    @JsonKey(name: "answers") required List<AnswerModel> answers,
-    @JsonKey(name: "type") String? type,
-    @JsonKey(name: "correct") String? correct,
-    @JsonKey(name: "subject") String? subject,
-    @JsonKey(name: "exam") String? exam,
-  }) = _QuestionModel;
+@JsonSerializable()
+class QuestionModel {
+  @JsonKey(name: "_id")
+  final String id;
+  @JsonKey(name: "question")
+  final String question;
+  @JsonKey(name: "answers")
+  final List<AnswerModel> answers;
+  @JsonKey(name: "type")
+  final String? type;
+  @JsonKey(name: "correct")
+  final String? correct;
+  @JsonKey(name: "subject")
+  final dynamic subject;
+  @JsonKey(name: "exam")
+  final dynamic exam;
+
+  const QuestionModel({
+    required this.id,
+    required this.question,
+    required this.answers,
+    this.type,
+    this.correct,
+    this.subject,
+    this.exam,
+  });
 
   factory QuestionModel.fromJson(Map<String, dynamic> json) =>
       _$QuestionModelFromJson(json);
-}
 
-extension QuestionModelMapper on QuestionModel {
+  Map<String, dynamic> toJson() => _$QuestionModelToJson(this);
+
   QuestionType get derivedQuestionType {
     if (type?.toLowerCase() == 'multiple' ||
         type?.toLowerCase() == 'multiple_choice') {
@@ -38,14 +52,28 @@ extension QuestionModelMapper on QuestionModel {
   }
 
   QuestionEntity toDomain() {
+    String? parsedSubject;
+    if (subject is Map && subject['name'] != null) {
+      parsedSubject = subject['name'].toString();
+    } else if (subject is String) {
+      parsedSubject = subject;
+    }
+
+    String? parsedExam;
+    if (exam is Map && exam['title'] != null) {
+      parsedExam = exam['title'].toString();
+    } else if (exam is String) {
+      parsedExam = exam;
+    }
+
     return QuestionEntity(
       id: id,
       question: question,
       answers: answers.map((a) => a.toDomain()).toList(),
       questionType: derivedQuestionType,
       correct: correct,
-      subject: subject,
-      exam: exam,
+      subject: parsedSubject,
+      exam: parsedExam,
     );
   }
 }
