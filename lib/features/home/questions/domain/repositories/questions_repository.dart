@@ -3,7 +3,7 @@ import 'package:exam_app_team_1/features/home/questions/data/models/requests/che
 import 'package:exam_app_team_1/features/home/questions/domain/entities/exam_result_entity.dart';
 import 'package:exam_app_team_1/features/home/questions/domain/entities/question_entity.dart';
 
-abstract class QuestionsRepository {
+abstract interface class QuestionsRepository {
   Future<BaseResponse<List<QuestionEntity>>> getExamQuestions(String examId);
   Future<BaseResponse<ExamResultEntity>> submitExamAnswers(
       CheckAnswersRequest request);
