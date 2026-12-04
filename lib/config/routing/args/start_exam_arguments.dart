@@ -4,6 +4,7 @@ import 'package:exam_app_team_1/features/home/subject_exams/domain/entities/exam
 class StartExamArguments {
   final ExamEntity exam;
   final String subjectName;
+  
 
    StartExamArguments({
     required this.exam,

@@ -115,7 +115,7 @@ class AppRouter {
  final args = state.extra as SubjectExamsArgs;
        return BlocProvider( 
      create: (_)=>getIt<SubjectExamsCubit>()..onEvent(GetSubjectExamsEvent(subjectId: args.subjectId,)),
-        child: SubjectExamsScreen(subjectName: args.subjectName,),);
+        child: SubjectExamsScreen(subjectName: args.subjectName, subjectIcon: args.subjectIcon,),);
       }
         ),
       

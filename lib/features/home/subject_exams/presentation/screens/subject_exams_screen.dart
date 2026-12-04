@@ -6,10 +6,11 @@ import 'package:flutter/material.dart';
 class SubjectExamsScreen extends StatelessWidget {
   const SubjectExamsScreen({
     super.key,
-    required this.subjectName,
+    required this.subjectName, required this.subjectIcon,
   });
 
   final String subjectName;
+  final String subjectIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +42,7 @@ class SubjectExamsScreen extends StatelessWidget {
             SizedBox(height: context.screenHeight * 0.02),
 
             Expanded(
-              child: SubjectExamsBlocBuilder(subjectName: subjectName,),
+              child: SubjectExamsBlocBuilder(subjectName: subjectName, subjectIcon: subjectIcon,),
             ),
           ],
         ),

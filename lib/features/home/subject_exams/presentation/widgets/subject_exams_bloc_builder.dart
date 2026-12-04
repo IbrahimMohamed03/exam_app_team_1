@@ -8,8 +8,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class SubjectExamsBlocBuilder extends StatelessWidget {
-  final subjectName;
-  const SubjectExamsBlocBuilder({super.key,required this.subjectName});
+  final String subjectName;
+  final String subjectIcon;
+  const SubjectExamsBlocBuilder({super.key,required this.subjectName,required this.subjectIcon});
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +49,7 @@ class SubjectExamsBlocBuilder extends StatelessWidget {
                 extra: StartExamArguments(exam: exams[index], subjectName: subjectName));
               },
               child: ExamCard(
+                subjectIcon: subjectIcon,
               exam: exams[index],
             ),);
           },
