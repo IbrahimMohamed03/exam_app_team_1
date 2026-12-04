@@ -10,12 +10,3 @@ Future<BaseResponse<T>> safeCall<T>(
     return ErrorBaseResponse<T>(errorObj: e);
   }
 }
-Future<BaseResponse<T>> safeApiCall<T>(
-  Future<BaseResponse<T>> Function() apiCall,
-) async {
-  try {
-    return await apiCall();
-  } catch (e) {
-    return ErrorBaseResponse<T>(errorObj: e);
-  }
-}

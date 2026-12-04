@@ -12,6 +12,7 @@ class ExamCard extends StatelessWidget {
   });
 
   final ExamEntity exam;
+  
 
   @override
   Widget build(BuildContext context) {

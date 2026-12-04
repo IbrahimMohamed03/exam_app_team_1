@@ -15,7 +15,7 @@ class SubjectExamsRepositoryImp implements SubjectExamsRepository{
 
   @override
   Future<BaseResponse<List<ExamEntity>>> getExamsBySubject(String subjectId)async {
-    final response = await safeApiCall(()=>subjectExamsDataSource.getExamsBySubject(subjectId));
+    final response = await subjectExamsDataSource.getExamsBySubject(subjectId);
     switch(response){
 
       case SuccessBaseResponse<ExamResponse>():

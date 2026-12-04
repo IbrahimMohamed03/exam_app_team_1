@@ -5,7 +5,6 @@ import 'package:exam_app_team_1/features/home/subject/data/datasources/home_data
 import 'package:exam_app_team_1/features/home/subject/data/models/paginated_subjects.dart';
 import 'package:exam_app_team_1/features/home/subject/data/models/responses/subject_response.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/data/models/subject.dart';
-import 'package:exam_app_team_1/config/entities/subject_entity.dart';
 import 'package:exam_app_team_1/features/home/subject/domain/repositories/home_repository.dart';
 import 'package:injectable/injectable.dart';
 
@@ -16,7 +15,7 @@ class HomeRepositoryImpl implements HomeRepository{
 
   @override
   Future<BaseResponse<PaginatedSubjects>> getAllSubjects({required int page,required int limit}) async {
-    final response = await safeApiCall(()=>homeDataSource.getAllSubjects(page: page, limit: limit));
+    final response = await homeDataSource.getAllSubjects(page: page, limit: limit);
     switch(response){
       case SuccessBaseResponse<SubjectResponse>():
         final subjects = response.data.subjects
