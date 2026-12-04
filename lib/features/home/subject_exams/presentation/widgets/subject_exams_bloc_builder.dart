@@ -1,11 +1,15 @@
+import 'package:exam_app_team_1/config/routing/args/start_exam_arguments.dart';
+import 'package:exam_app_team_1/config/routing/routes.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/presentation/cubit/subject_exams_state.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/presentation/cubit/subject_exams_view_model.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/presentation/widgets/exam_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class SubjectExamsBlocBuilder extends StatelessWidget {
-  const SubjectExamsBlocBuilder({super.key});
+  final subjectName;
+  const SubjectExamsBlocBuilder({super.key,required this.subjectName});
 
   @override
   Widget build(BuildContext context) {
@@ -37,9 +41,15 @@ class SubjectExamsBlocBuilder extends StatelessWidget {
           separatorBuilder: (context, index) =>
               const SizedBox(height: 16),
           itemBuilder: (context, index) {
-            return ExamCard(
+            return InkWell(
+              onTap: (){
+              context.push(
+                Routes.startExam,
+                extra: StartExamArguments(exam: exams[index], subjectName: subjectName));
+              },
+              child: ExamCard(
               exam: exams[index],
-            );
+            ),);
           },
         );
       },

@@ -37,6 +37,20 @@ import '../../features/auth/presentation/cubit/forgot_password/forgot_password_c
     as _i344;
 import '../../features/auth/presentation/cubit/splash/splash_cubit.dart'
     as _i22;
+import '../../features/home/questions/api/api_clients/questions_api_client.dart'
+    as _i720;
+import '../../features/home/questions/api/data_sources/questions_data_source_impl.dart'
+    as _i105;
+import '../../features/home/questions/data/datasources/questions_data_source.dart'
+    as _i692;
+import '../../features/home/questions/data/repositories/questions_repository_impl.dart'
+    as _i160;
+import '../../features/home/questions/domain/repositories/questions_repository.dart'
+    as _i357;
+import '../../features/home/questions/domain/usecases/get_exam_questions_usecase.dart'
+    as _i189;
+import '../../features/home/questions/domain/usecases/submit_exam_answers_usecase.dart'
+    as _i751;
 import '../../features/home/subject/api/api_clients/home_api_client.dart'
     as _i943;
 import '../../features/home/subject/api/data_sources/home_data_source_impl.dart'
@@ -84,17 +98,26 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i775.AuthApiClient>(
       () => _i775.AuthApiClient(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i720.QuestionsApiClient>(
+      () => _i720.QuestionsApiClient(gh<_i361.Dio>()),
+    );
     gh.lazySingleton<_i943.HomeApiClient>(
       () => _i943.HomeApiClient(gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i884.SubjectExamsApiClient>(
       () => _i884.SubjectExamsApiClient(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i692.QuestionsDataSource>(
+      () => _i105.QuestionsDataSourceImpl(gh<_i720.QuestionsApiClient>()),
+    );
     gh.lazySingleton<_i729.HomeDataSource>(
       () => _i885.HomeDataSourceImp(gh<_i943.HomeApiClient>()),
     );
     gh.lazySingleton<_i852.SubjectExamsDataSource>(
       () => _i247.SubjectExamDataSourceImp(gh<_i884.SubjectExamsApiClient>()),
+    );
+    gh.lazySingleton<_i357.QuestionsRepository>(
+      () => _i160.QuestionsRepositoryImpl(gh<_i692.QuestionsDataSource>()),
     );
     gh.lazySingleton<_i933.AuthDataSource>(
       () => _i139.AuthDataSourceImp(gh<_i775.AuthApiClient>()),
@@ -107,6 +130,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i1007.HomeRepository>(
       () => _i429.HomeRepositoryImpl(gh<_i729.HomeDataSource>()),
+    );
+    gh.lazySingleton<_i189.GetExamQuestionsUseCase>(
+      () => _i189.GetExamQuestionsUseCase(gh<_i357.QuestionsRepository>()),
+    );
+    gh.lazySingleton<_i751.SubmitExamAnswersUseCase>(
+      () => _i751.SubmitExamAnswersUseCase(gh<_i357.QuestionsRepository>()),
     );
     gh.lazySingleton<_i724.CheckLoginStatusUsecase>(
       () => _i724.CheckLoginStatusUsecase(gh<_i787.AuthRepository>()),

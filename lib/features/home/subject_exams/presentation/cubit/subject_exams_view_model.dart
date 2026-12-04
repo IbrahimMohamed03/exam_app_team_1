@@ -1,5 +1,6 @@
 
 import 'package:exam_app_team_1/config/base_response/base_rsponse.dart';
+import 'package:exam_app_team_1/config/base_state/base_state.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/domain/entities/exam_entity.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/domain/usecases/get_subject_exams_usecase.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/presentation/cubit/subject_exams_event.dart';
@@ -9,7 +10,12 @@ import 'package:injectable/injectable.dart' ;
 
 @Injectable()
 class SubjectExamsCubit extends Cubit<SubjectExamsState>{
-  SubjectExamsCubit(this._subjectExamsUsecase):super(SubjectExamsState(examState: null));
+  SubjectExamsCubit(this._subjectExamsUsecase):super(SubjectExamsState(
+    examState: BaseState(
+      data: [],
+      isLoading: false,
+      errMsg: null,
+  )));
 
   final GetSubjectExamsUsecase _subjectExamsUsecase;
 
@@ -29,7 +35,7 @@ Future<void> _getExamsBySubject(String subjectId)async{
   switch(response){
     
     case SuccessBaseResponse<List<ExamEntity>?>():
-     emit(state.copyWith(examState: state.examState?.copyWith(data: response.data)));
+     emit(state.copyWith(examState: state.examState?.copyWith(data: response.data,isLoading: false)));
     case ErrorBaseResponse<List<ExamEntity>?>():
      emit(state.copyWith(examState: state.examState?.copyWith(errMsg: response.errorMsg,isLoading: false)));
 
