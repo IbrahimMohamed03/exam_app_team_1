@@ -56,7 +56,7 @@ class AppRouter {
         path:  Routes.startExam,
         builder: (context,state){
           final args = state.extra as StartExamArguments;
-          return  StartExamScreen(subjectName: args.subjectName,exam: args.exam,);
+          return  StartExamScreen(subjectName: args.subjectName,exam: args.exam, subjectIcon: args.subjectIcon,);
         } 
         ),
 

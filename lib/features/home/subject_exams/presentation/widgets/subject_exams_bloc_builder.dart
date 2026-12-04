@@ -46,7 +46,7 @@ class SubjectExamsBlocBuilder extends StatelessWidget {
               onTap: (){
               context.push(
                 Routes.startExam,
-                extra: StartExamArguments(exam: exams[index], subjectName: subjectName));
+                extra: StartExamArguments(exam: exams[index], subjectName: subjectName, subjectIcon: subjectIcon));
               },
               child: ExamCard(
                 subjectIcon: subjectIcon,
