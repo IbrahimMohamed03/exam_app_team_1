@@ -1,5 +1,4 @@
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
-import 'package:exam_app_team_1/core/constants/media_query.dart';
 import 'package:flutter/material.dart';
 
 class InstructionItem extends StatelessWidget {
@@ -12,37 +11,27 @@ class InstructionItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final width = context.screenWidth;
-
     return Padding(
-      padding: EdgeInsets.only(
-        bottom: context.screenHeight * 0.012,
-      ),
+      padding: const EdgeInsets.only(bottom: 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: EdgeInsets.only(
-              top: width * 0.011,
-            ),
+          const Padding(
+            padding: EdgeInsets.only(top: 6),
             child: Icon(
               Icons.circle,
-              size: width * 0.01,
+              size: 6,
               color: AppColors.textSecondary,
             ),
           ),
-
-
-          SizedBox(width: width * 0.025),
-
+          const SizedBox(width: 10),
           Expanded(
             child: Text(
               text,
-              style: theme.textTheme.bodyLarge?.copyWith(
+              style: const TextStyle(
                 color: AppColors.textSecondary,
-                fontSize: width * 0.02,
-                height: 1.5,
+                fontSize: 14,
+                height: 1.4,
               ),
             ),
           ),

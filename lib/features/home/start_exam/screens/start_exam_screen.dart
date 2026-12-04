@@ -2,6 +2,7 @@ import 'package:exam_app_team_1/config/routing/args/exam_screen_arguments.dart';
 import 'package:exam_app_team_1/config/routing/routes.dart';
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
+import 'package:exam_app_team_1/features/home/start_exam/widgets/instruction_item.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/domain/entities/exam_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -22,128 +23,107 @@ class StartExamScreen extends StatelessWidget {
     final textTheme = theme.textTheme;
 
     return Scaffold(
+      backgroundColor: AppColors.background,
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final width =
-                constraints.maxWidth > 600 ? 600.0 : constraints.maxWidth;
-            final height = constraints.maxHeight;
-
-            return Center(
-              child: SizedBox(
-                width: width,
-                height: height,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: width * 0.05,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              IconButton(
+                onPressed: () => context.pop(),
+                padding: EdgeInsets.zero,
+                alignment: Alignment.centerLeft,
+                constraints: const BoxConstraints(),
+                icon: const Icon(
+                  Icons.arrow_back_ios_new,
+                  size: 20,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+              const SizedBox(height: 20),
+              // Exam title and info
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      exam.title,
+                      style: textTheme.headlineLarge?.copyWith(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(height: height * 0.025),
-                      IconButton(
-                        onPressed: () => context.pop(),
-                        padding: EdgeInsets.zero,
-                        alignment: Alignment.centerLeft,
-                        constraints: const BoxConstraints(),
-                        icon: Icon(
-                          Icons.arrow_back_ios_new,
-                          size: width * 0.065,
-                          color: AppColors.textPrimary,
-                        ),
+                  Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 12),
+                    height: 20,
+                    width: 1.5,
+                    color: AppColors.border,
+                  ),
+                  Text(
+                    "${exam.numberOfQuestions} ${UiStrings.Question}s",
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              const Divider(
+                color: AppColors.border,
+                thickness: 0.8,
+                height: 1,
+              ),
+              const SizedBox(height: 24),
+              // Instructions section
+              Text(
+                UiStrings.Instructions,
+                style: textTheme.headlineLarge?.copyWith(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+              const SizedBox(height: 14),
+              const InstructionItem(text: UiStrings.LoremIpsum),
+              const InstructionItem(text: UiStrings.SelectTheCorrectly),
+              const InstructionItem(text: UiStrings.PleaseEnterYourEmailAssociated),
+              const SizedBox(height: 32),
+              // Start button directly below instructions (Figma spec)
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: ElevatedButton(
+                  onPressed: () {
+                    context.push(
+                      Routes.examScreen,
+                      extra: ExamScreenArgs(
+                        examId: exam.id,
+                        durationMinutes: exam.duration,
+                        examTitle: exam.title,
                       ),
-                      SizedBox(height: height * 0.018),
-                      // Exam title and level/questions
-                      Row(
-                        children: [
-                          Text(
-                            exam.title,
-                            style: textTheme.headlineLarge?.copyWith(
-                              fontSize: width * 0.05,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          Container(
-                            margin: EdgeInsets.symmetric(
-                              horizontal: width * 0.025,
-                            ),
-                            height: height * 0.035,
-                            width: 2,
-                            color: AppColors.border,
-                          ),
-                          Text(
-                            "${exam.numberOfQuestions}${UiStrings.Question}s",
-                            style: textTheme.bodyMedium?.copyWith(
-                              fontSize: width * 0.045,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: height * 0.025),
-                      const Divider(
-                        color: AppColors.border,
-                        thickness: 1,
-                        height: 1,
-                      ),
-                      SizedBox(height: height * 0.04),
-                      // Instructions title
-                      Text(
-                        UiStrings.Instructions,
-                        style: textTheme.headlineLarge?.copyWith(
-                          fontSize: width * 0.055,
-                        ),
-                      ),
-                      SizedBox(height: height * 0.018),
-                      const Text(
-                        UiStrings.LoremIpsum,
-                        style: TextStyle(
-                          color: AppColors.textSecondary,
-                          fontSize: 14,
-                        ),
-                      ),
-                      const Spacer(),
-                      // Start button
-                      Padding(
-                        padding: EdgeInsets.only(
-                          bottom: height * 0.025,
-                        ),
-                        child: SizedBox(
-                          width: double.infinity,
-                          height: height * 0.075,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              context.push(
-                                Routes.examScreen,
-                                extra: ExamScreenArgs(
-                                  examId: exam.id,
-                                  durationMinutes: exam.duration,
-                                  examTitle: exam.title,
-                                ),
-                              );
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.primary,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                            ),
-                            child: Text(
-                              UiStrings.Start,
-                              style: textTheme.bodyLarge?.copyWith(
-                                color: theme.colorScheme.onPrimary,
-                                fontSize: width * 0.045,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: Text(
+                    UiStrings.Start,
+                    style: textTheme.bodyLarge?.copyWith(
+                      color: theme.colorScheme.onPrimary,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),
-            );
-          },
+            ],
+          ),
         ),
       ),
     );
