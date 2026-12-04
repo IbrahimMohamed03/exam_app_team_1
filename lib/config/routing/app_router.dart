@@ -56,7 +56,7 @@ class AppRouter {
         path:  Routes.startExam,
         builder: (context,state){
           final args = state.extra as StartExamArguments;
-          return  StartExamScreen(subjectName: args.subjectName,exam: args.exam,);
+          return  StartExamScreen(subjectName: args.subjectName,exam: args.exam, subjectIcon: args.subjectIcon,);
         } 
         ),
 
@@ -115,7 +115,7 @@ class AppRouter {
  final args = state.extra as SubjectExamsArgs;
        return BlocProvider( 
      create: (_)=>getIt<SubjectExamsCubit>()..onEvent(GetSubjectExamsEvent(subjectId: args.subjectId,)),
-        child: SubjectExamsScreen(subjectName: args.subjectName,),);
+        child: SubjectExamsScreen(subjectName: args.subjectName, subjectIcon: args.subjectIcon,),);
       }
         ),
       
