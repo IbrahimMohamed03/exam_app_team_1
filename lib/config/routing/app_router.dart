@@ -1,6 +1,8 @@
 import 'package:exam_app_team_1/config/di/di.dart';
+import 'package:exam_app_team_1/config/routing/args/exam_screen_arguments.dart';
 import 'package:exam_app_team_1/config/routing/args/start_exam_arguments.dart';
-import 'package:exam_app_team_1/config/routing/args/subject_exams_arguments.dart' show SubjectExamsArgs;
+import 'package:exam_app_team_1/config/routing/args/subject_exams_arguments.dart'
+    show SubjectExamsArgs;
 import 'package:exam_app_team_1/config/routing/routes.dart';
 import 'package:exam_app_team_1/core/nav_bar/main_screen.dart';
 import 'package:exam_app_team_1/features/auth/presentation/cubit/auth/auth_cubit.dart';
@@ -13,6 +15,9 @@ import 'package:exam_app_team_1/features/auth/presentation/screens/reset_passwor
 import 'package:exam_app_team_1/features/auth/presentation/screens/splash_screen.dart';
 import 'package:exam_app_team_1/features/auth/presentation/screens/verification_code_screen.dart';
 import 'package:exam_app_team_1/features/fake_profile_screen.dart';
+import 'package:exam_app_team_1/features/home/questions/presentation/cubit/exam_cubit.dart';
+import 'package:exam_app_team_1/features/home/questions/presentation/cubit/exam_events.dart';
+import 'package:exam_app_team_1/features/home/questions/presentation/screens/exam_screen.dart';
 import 'package:exam_app_team_1/features/home/start_exam/screens/start_exam_screen.dart';
 import 'package:exam_app_team_1/features/home/subject/presentation/cubit/home_events.dart';
 import 'package:exam_app_team_1/features/home/subject/presentation/cubit/home_view_model.dart';
@@ -50,17 +55,30 @@ class AppRouter {
           child: const RegisterScreen(),
         ),
       ),
-
       GoRoute(
-        
-        path:  Routes.startExam,
-        builder: (context,state){
+        path: Routes.startExam,
+        builder: (context, state) {
           final args = state.extra as StartExamArguments;
-          return  StartExamScreen(subjectName: args.subjectName,exam: args.exam,);
-        } 
-        ),
-
-
+          return StartExamScreen(
+            subjectName: args.subjectName,
+            exam: args.exam,
+          );
+        },
+      ),
+      GoRoute(
+        path: Routes.examScreen,
+        builder: (context, state) {
+          final args = state.extra as ExamScreenArgs;
+          return BlocProvider(
+            create: (_) => getIt<ExamCubit>()
+              ..onEvent(LoadQuestionsEvent(
+                examId: args.examId,
+                durationMinutes: args.durationMinutes,
+              )),
+            child: ExamScreen(examTitle: args.examTitle),
+          );
+        },
+      ),
       ShellRoute(
         builder: (context, state, child) => BlocProvider(
           create: (_) => getIt<ForgotPasswordCubit>(),
@@ -81,44 +99,39 @@ class AppRouter {
           ),
         ],
       ),
-
-      // GoRoute(
-      //   path: Routes.homeScreen,
-      //   builder: (context, state) =>  BlocProvider(
-      //       create: (_)=>getIt<HomeCubit>()..onEvent(SubjectsEvent()),
-      //     child: HomeScreen(),
-      //   ),
-      // ),
-      
       ShellRoute(
-        builder: (context,state,child){
+        builder: (context, state, child) {
           return MainScaffold(child: child);
         },
-          routes: [
-            GoRoute(
-                path: Routes.homeScreen,
-              builder: (context, state) => BlocProvider(
-                create: (_) => getIt<HomeCubit>()..onEvent(SubjectsEvent()),
-                child: HomeScreen(),
-              ),
+        routes: [
+          GoRoute(
+            path: Routes.homeScreen,
+            builder: (context, state) => BlocProvider(
+              create: (_) => getIt<HomeCubit>()..onEvent(SubjectsEvent()),
+              child: HomeScreen(),
             ),
-            GoRoute(
-              path: Routes.profile,
-              builder: (context,state)=>  ProfileScreen()
-            )
-
-      ]),
-
+          ),
+          GoRoute(
+            path: Routes.profile,
+            builder: (context, state) => ProfileScreen(),
+          ),
+        ],
+      ),
       GoRoute(
         path: Routes.subjectExams,
-      builder: (context,state){
- final args = state.extra as SubjectExamsArgs;
-       return BlocProvider( 
-     create: (_)=>getIt<SubjectExamsCubit>()..onEvent(GetSubjectExamsEvent(subjectId: args.subjectId,)),
-        child: SubjectExamsScreen(subjectName: args.subjectName,),);
-      }
-        ),
-      
+        builder: (context, state) {
+          final args = state.extra as SubjectExamsArgs;
+          return BlocProvider(
+            create: (_) => getIt<SubjectExamsCubit>()
+              ..onEvent(GetSubjectExamsEvent(
+                subjectId: args.subjectId,
+              )),
+            child: SubjectExamsScreen(
+              subjectName: args.subjectName,
+            ),
+          );
+        },
+      ),
     ],
   );
 }
