@@ -1,5 +1,5 @@
-
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
+import 'package:exam_app_team_1/core/constants/media_query.dart';
 import 'package:exam_app_team_1/features/home/start_exam/widgets/instruction_item.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/domain/entities/exam_entity.dart';
 import 'package:flutter/material.dart';
@@ -8,9 +8,10 @@ import 'package:flutter/rendering.dart';
 class StartExamScreen extends StatelessWidget {
   final ExamEntity exam;
   final subjectName;
+  final subjectIcon;
 
   const StartExamScreen({
-    super.key,required this.exam,required this.subjectName,
+    super.key,required this.exam,required this.subjectName,required this.subjectIcon,
   });
 
   @override
@@ -59,7 +60,7 @@ return Scaffold(
               // Exam title and duration
               Row(
                 children: [
-                // Image.asset("Exam_img.png"),
+                 Image.network(subjectIcon,height: context.screenHeight*0.15,),
 
                   SizedBox(width: width * 0.025),
 
@@ -124,10 +125,31 @@ return Scaffold(
                 ),
               ),
 
+              
+
               SizedBox(height: height * 0.018),
 
               // Instructions
-            //TODO Instructions
+            Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: const [
+                      InstructionItem(
+                        text: 'Lorem ipsum dolor sit amet consectetur.',
+                      ),
+                      InstructionItem(
+                        text: 'Lorem ipsum dolor sit amet consectetur.',
+                      ),
+                      InstructionItem(
+                        text: 'Lorem ipsum dolor sit amet consectetur.',
+                      ),
+                      InstructionItem(
+                        text: 'Lorem ipsum dolor sit amet consectetur.',
+                      ),
+                    ],
+                  ),
+                ),
+              ),
 
               // Start button
               Padding(

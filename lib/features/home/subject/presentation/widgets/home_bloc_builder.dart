@@ -8,10 +8,36 @@ import 'package:exam_app_team_1/features/home/subject/presentation/widgets/subje
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class HomeBlocBuilder extends StatelessWidget {
-   HomeBlocBuilder({super.key, required this.searchQuery});
+class HomeBlocBuilder extends StatefulWidget {
+   const HomeBlocBuilder({super.key, required this.searchQuery});
 
-  String searchQuery;
+  final String searchQuery;
+
+  @override
+  State<HomeBlocBuilder> createState() => _HomeBlocBuilderState();
+}
+
+class _HomeBlocBuilderState extends State<HomeBlocBuilder> {
+  late final ScrollController _scrollController;
+  @override
+ void initState(){
+  super.initState();
+  _scrollController = ScrollController();
+  _scrollController.addListener((){
+    if(_scrollController.position.pixels>= (_scrollController.position.maxScrollExtent-200)){
+      context.read<HomeCubit>().LoadMoreSubjects();
+    }
+  });
+
+ }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+
   @override
   Widget build(BuildContext context) {
     AppBarTheme theme;
@@ -19,24 +45,24 @@ class HomeBlocBuilder extends StatelessWidget {
         body: BlocBuilder<HomeCubit, HomeState>(
           builder: (context, state) {
             final subjectState = state.subjectsState;
-            final subjects = subjectState?.data ?? [];
+            final subjects = subjectState.data ?? [];
 
-            if (subjectState?.isLoading == true) {
+            if (subjectState.isLoading == true) {
               return const Center(
                 child: CircularProgressIndicator(),
               );
             }
 
-            if (subjectState?.errMsg != null) {
+            if (subjectState.errMsg != null && subjects.isEmpty) {
               return Center(
-                child: Text(subjectState!.errMsg!),
+                child: Text(subjectState.errMsg!),
               );
             }
 
             final filteredSubjects = subjects.where((subject) {
               return subject.name
                   .toLowerCase()
-                  .contains(searchQuery);
+                  .contains(widget.searchQuery);
             }).toList();
 
             if (filteredSubjects.isEmpty) {
@@ -46,9 +72,17 @@ class HomeBlocBuilder extends StatelessWidget {
             }
 
             return ListView.builder(
+              controller: _scrollController,
               padding: const EdgeInsets.only(top: 4),
-              itemCount: filteredSubjects.length,
+              itemCount: filteredSubjects.length+1,
               itemBuilder: (context, idx) {
+                if(idx==filteredSubjects.length){
+                  return context.read<HomeCubit>().state.isLoadingMore?
+                   const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: Center(child: CircularProgressIndicator(),),
+                   ):  SizedBox.shrink();
+                }
                 return SubjectCard(
                   subject: filteredSubjects[idx],
                 );

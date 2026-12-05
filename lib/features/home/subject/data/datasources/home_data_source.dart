@@ -3,5 +3,7 @@ import 'package:exam_app_team_1/features/home/subject/data/models/responses/subj
 
 abstract interface class HomeDataSource{
 
-  Future<BaseResponse<SubjectResponse>> getAllSubjects();
+  Future<BaseResponse<SubjectResponse>> getAllSubjects({ 
+    required int page,
+    required int limit,});
   }

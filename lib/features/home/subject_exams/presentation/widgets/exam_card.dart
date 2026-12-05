@@ -8,10 +8,11 @@ import 'package:flutter/material.dart';
 class ExamCard extends StatelessWidget {
   const ExamCard({
     super.key,
-    required this.exam,
+    required this.exam, required this.subjectIcon,
   });
 
   final ExamEntity exam;
+  final String subjectIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +30,18 @@ class ExamCard extends StatelessWidget {
         child: Row(
           children: [
             // Exam Icon
-            Image.asset("Exam_img.png"),
+  Image.network(
+  subjectIcon,
+  width: context.screenWidth * 0.13,
+  height: context.screenHeight * 0.13,
+  fit: BoxFit.contain,
+  errorBuilder: (context, error, stackTrace) {
+    return const Icon(
+      Icons.image_not_supported,
+      size: 40,
+    );
+  },
+),
 
             SizedBox(width: context.screenWidth * 0.04),
 

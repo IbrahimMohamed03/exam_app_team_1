@@ -19,7 +19,7 @@ class SubjectCard extends StatelessWidget {
       onTap: (){
         context.push(
           Routes.subjectExams,
-          extra: SubjectExamsArgs(subjectId: subject.id, subjectName: subject.name)
+          extra: SubjectExamsArgs(subjectId: subject.id, subjectName: subject.name, subjectIcon: subject.icon)
           );
       },
       child: Container(

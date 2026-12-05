@@ -15,7 +15,10 @@ abstract class HomeApiClient{
 @factoryMethod
   factory HomeApiClient(Dio dio) = _HomeApiClient;
 @GET(AppEndpoints.getAllSubjects)
-  Future<SubjectResponse> getAllSubjects();
+  Future<SubjectResponse> getAllSubjects(
+   { @Query('page') required int page,
+    @Query('limit') required int limit}
+  );
 
 
 }
