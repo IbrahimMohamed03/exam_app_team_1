@@ -7,4 +7,5 @@ class Routes {
   static const String resetPassword = '/ResetPassword';
   static const String splash = '/Splash';
   static const String profile = '/Profile';
+  static const String subjectExams = '/SubjectExams';
 }
