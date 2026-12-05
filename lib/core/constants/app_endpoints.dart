@@ -24,4 +24,8 @@ class AppEndpoints {
   // Exams
   static const String addExam = 'exams';
   static const String getExams = 'exams';
+
+  // Questions
+  static const String getQuestions = 'questions';
+  static const String checkQuestions = 'questions/check';
 }
