@@ -42,7 +42,7 @@ class SubjectExamsScreen extends StatelessWidget {
             SizedBox(height: context.screenHeight * 0.02),
 
             Expanded(
-              child: SubjectExamsBlocBuilder(),
+              child: SubjectExamsBlocBuilder(subjectName: subjectName,),
             ),
           ],
         ),

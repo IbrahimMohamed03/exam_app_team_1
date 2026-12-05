@@ -8,4 +8,5 @@ class Routes {
   static const String splash = '/Splash';
   static const String profile = '/Profile';
   static const String subjectExams = '/SubjectExams';
+  static const String startExam = '/StartExam';
 }
