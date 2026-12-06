@@ -2,6 +2,8 @@ import 'package:exam_app_team_1/config/routing/args/exam_screen_arguments.dart';
 import 'package:exam_app_team_1/config/routing/routes.dart';
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
+import 'package:exam_app_team_1/core/constants/app_colors.dart';
+import 'package:exam_app_team_1/core/constants/media_query.dart';
 import 'package:exam_app_team_1/features/home/start_exam/widgets/instruction_item.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/domain/entities/exam_entity.dart';
 import 'package:flutter/material.dart';
@@ -9,12 +11,11 @@ import 'package:go_router/go_router.dart';
 
 class StartExamScreen extends StatelessWidget {
   final ExamEntity exam;
-  final String subjectName;
+  final subjectName;
+  final subjectIcon;
 
   const StartExamScreen({
-    super.key,
-    required this.exam,
-    required this.subjectName,
+    super.key,required this.exam,required this.subjectName,required this.subjectIcon,
   });
 
   @override
@@ -45,6 +46,10 @@ class StartExamScreen extends StatelessWidget {
               // Exam title and info
               Row(
                 children: [
+                 Image.network(subjectIcon,height: context.screenHeight*0.15,),
+
+                  SizedBox(width: width * 0.025),
+
                   Expanded(
                     child: Text(
                       exam.title,
@@ -86,23 +91,51 @@ class StartExamScreen extends StatelessWidget {
                   color: AppColors.textPrimary,
                 ),
               ),
-              const SizedBox(height: 14),
-              const InstructionItem(text: UiStrings.LoremIpsum),
-              const InstructionItem(text: UiStrings.SelectTheCorrectly),
-              const InstructionItem(text: UiStrings.PleaseEnterYourEmailAssociated),
-              const SizedBox(height: 32),
-              // Start button directly below instructions (Figma spec)
-              SizedBox(
-                width: double.infinity,
-                height: 48,
-                child: ElevatedButton(
-                  onPressed: () {
-                    context.push(
-                      Routes.examScreen,
-                      extra: ExamScreenArgs(
-                        examId: exam.id,
-                        durationMinutes: exam.duration,
-                        examTitle: exam.title,
+
+              
+
+              SizedBox(height: height * 0.018),
+
+              // Instructions
+            Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: const [
+                      InstructionItem(
+                        text: 'Lorem ipsum dolor sit amet consectetur.',
+                      ),
+                      InstructionItem(
+                        text: 'Lorem ipsum dolor sit amet consectetur.',
+                      ),
+                      InstructionItem(
+                        text: 'Lorem ipsum dolor sit amet consectetur.',
+                      ),
+                      InstructionItem(
+                        text: 'Lorem ipsum dolor sit amet consectetur.',
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              // Start button
+              Padding(
+                padding: EdgeInsets.only(
+                  bottom: height * 0.025,
+                ),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: height * 0.075,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      // Navigate to exam questions screen
+                    },
+                    child: Text(
+                      'Start',
+                      style: textTheme.bodyLarge?.copyWith(
+                        color: theme.colorScheme.onPrimary,
+                        fontSize: width * 0.045,
+                        fontWeight: FontWeight.w600,
                       ),
                     );
                   },

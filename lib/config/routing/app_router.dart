@@ -97,6 +97,11 @@ class AppRouter {
           return const ScoreScreen();
         },
       ),
+          return  StartExamScreen(subjectName: args.subjectName,exam: args.exam, subjectIcon: args.subjectIcon,);
+        } 
+        ),
+
+
       ShellRoute(
         builder: (context, state, child) => BlocProvider(
           create: (_) => getIt<ForgotPasswordCubit>(),
@@ -137,19 +142,14 @@ class AppRouter {
       ),
       GoRoute(
         path: Routes.subjectExams,
-        builder: (context, state) {
-          final args = state.extra as SubjectExamsArgs;
-          return BlocProvider(
-            create: (_) => getIt<SubjectExamsCubit>()
-              ..onEvent(GetSubjectExamsEvent(
-                subjectId: args.subjectId,
-              )),
-            child: SubjectExamsScreen(
-              subjectName: args.subjectName,
-            ),
-          );
-        },
-      ),
+      builder: (context,state){
+ final args = state.extra as SubjectExamsArgs;
+       return BlocProvider( 
+     create: (_)=>getIt<SubjectExamsCubit>()..onEvent(GetSubjectExamsEvent(subjectId: args.subjectId,)),
+        child: SubjectExamsScreen(subjectName: args.subjectName, subjectIcon: args.subjectIcon,),);
+      }
+        ),
+      
     ],
   );
 }

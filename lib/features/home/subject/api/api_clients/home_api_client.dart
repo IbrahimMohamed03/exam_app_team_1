@@ -1,7 +1,5 @@
-
 import 'package:dio/dio.dart';
 import 'package:exam_app_team_1/core/constants/app_endpoints.dart';
-import 'package:exam_app_team_1/features/home/subject_exams/data/models/responses/one_subject_response.dart';
 import 'package:exam_app_team_1/features/home/subject/data/models/responses/subject_response.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/error_logger.dart';
@@ -15,7 +13,9 @@ abstract class HomeApiClient{
 @factoryMethod
   factory HomeApiClient(Dio dio) = _HomeApiClient;
 @GET(AppEndpoints.getAllSubjects)
-  Future<SubjectResponse> getAllSubjects();
-
+  Future<SubjectResponse> getAllSubjects(
+   { @Query('page') required int page,
+    @Query('limit') required int limit}
+  );
 
 }
