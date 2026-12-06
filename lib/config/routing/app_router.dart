@@ -63,6 +63,7 @@ class AppRouter {
           return StartExamScreen(
             subjectName: args.subjectName,
             exam: args.exam,
+            subjectIcon: args.subjectIcon,
           );
         },
       ),
@@ -97,10 +98,6 @@ class AppRouter {
           return const ScoreScreen();
         },
       ),
-          return  StartExamScreen(subjectName: args.subjectName,exam: args.exam, subjectIcon: args.subjectIcon,);
-        } 
-        ),
-
 
       ShellRoute(
         builder: (context, state, child) => BlocProvider(

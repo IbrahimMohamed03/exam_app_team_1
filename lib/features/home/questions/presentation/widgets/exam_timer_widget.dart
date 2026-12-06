@@ -31,7 +31,6 @@ class ExamTimerWidget extends StatelessWidget {
           AssetImages.imageRang,
           width: 18,
           height: 18,
-          color: timerColor,
         ),
         const SizedBox(width: 6),
         Text(
