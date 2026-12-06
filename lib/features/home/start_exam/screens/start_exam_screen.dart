@@ -1,9 +1,13 @@
+import 'package:exam_app_team_1/config/routing/args/exam_screen_arguments.dart';
+import 'package:exam_app_team_1/config/routing/routes.dart';
+import 'package:exam_app_team_1/core/constants/app_colors.dart';
+import 'package:exam_app_team_1/core/constants/ui_strings.dart';
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
 import 'package:exam_app_team_1/core/constants/media_query.dart';
 import 'package:exam_app_team_1/features/home/start_exam/widgets/instruction_item.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/domain/entities/exam_entity.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
+import 'package:go_router/go_router.dart';
 
 class StartExamScreen extends StatelessWidget {
   final ExamEntity exam;
@@ -18,46 +22,28 @@ class StartExamScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
-return Scaffold(
-  body: SafeArea(
-    child: LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth > 600
-            ? 600.0
-            : constraints.maxWidth;
 
-        final height = constraints.maxHeight;
-
-        return Center(
-          child: SizedBox(
-            width: width,
-            height: height,
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: width * 0.05,
-              ),
-              child: Column(
-                // Keep your existing Column content here.
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: height * 0.025),
-
-             
               IconButton(
-                onPressed: () => Navigator.pop(context),
+                onPressed: () => context.pop(),
                 padding: EdgeInsets.zero,
                 alignment: Alignment.centerLeft,
                 constraints: const BoxConstraints(),
-                icon: Icon(
+                icon: const Icon(
                   Icons.arrow_back_ios_new,
-                  size: width * 0.065,
+                  size: 20,
                   color: AppColors.textPrimary,
                 ),
               ),
-
-              SizedBox(height: height * 0.035),
-
-              // Exam title and duration
+              const SizedBox(height: 20),
+              // Exam title and info
               Row(
                 children: [
                  Image.network(subjectIcon,height: context.screenHeight*0.15,),
@@ -66,62 +52,43 @@ return Scaffold(
 
                   Expanded(
                     child: Text(
-                      subjectName,
+                      exam.title,
                       style: textTheme.headlineLarge?.copyWith(
-                        fontSize: width * 0.055,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ),
-
-                  Text(
-                    '${exam.duration}' ,
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: AppColors.primary,
-                      fontSize: width * 0.04,
-                    ),
-                  ),
-                ],
-              ),
-
-              SizedBox(height: height * 0.018),
-
-              // Exam level and questions
-              Row(
-                children: [
-
                   Container(
-                    margin: EdgeInsets.symmetric(
-                      horizontal: width * 0.025,
-                    ),
-                    height: height * 0.035,
-                    width: 2,
+                    margin: const EdgeInsets.symmetric(horizontal: 12),
+                    height: 20,
+                    width: 1.5,
                     color: AppColors.border,
                   ),
-
                   Text(
-                   "${exam.numberOfQuestions}" ,
-                    style: textTheme.bodyMedium?.copyWith(
-                      fontSize: width * 0.045,
+                    "${exam.numberOfQuestions} ${UiStrings.Question}s",
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],
               ),
-
-              SizedBox(height: height * 0.025),
-
-              Divider(
+              const SizedBox(height: 16),
+              const Divider(
                 color: AppColors.border,
-                thickness: 1,
+                thickness: 0.8,
                 height: 1,
               ),
-
-              SizedBox(height: height * 0.04),
-
-              // Instructions title
+              const SizedBox(height: 24),
+              // Instructions section
               Text(
-                'Instructions',
+                UiStrings.Instructions,
                 style: textTheme.headlineLarge?.copyWith(
-                  fontSize: width * 0.055,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textPrimary,
                 ),
               ),
 
@@ -170,14 +137,27 @@ return Scaffold(
                         fontSize: width * 0.045,
                         fontWeight: FontWeight.w600,
                       ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: Text(
+                    UiStrings.Start,
+                    style: textTheme.bodyLarge?.copyWith(
+                      color: theme.colorScheme.onPrimary,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
               ),
             ],
           ),
-        )));
-        })
+        ),
       ),
     );
   }

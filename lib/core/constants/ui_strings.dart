@@ -94,4 +94,16 @@ class UiStrings {
       "Please enter your phone number";
   static const String InvalidPhoneNumber =
       "Please enter a valid phone number";
+
+  // Exam Screen Strings
+  static const String ExitExamTitle = "Exit Exam";
+  static const String ExitExamContent =
+      "Are you sure you want to exit the exam? Your progress will not be saved.";
+  static const String Cancel = "Cancel";
+  static const String Exit = "Exit";
+  static const String Retry = "Retry";
+  static const String NoQuestionsFound = "No questions found for this exam.";
+  static const String Finish = "Finish";
+  static const String ExamScore = "Exam score";
+  static const String NoScoreAvailable = "No score available.";
 }
