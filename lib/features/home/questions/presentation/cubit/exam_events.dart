@@ -5,10 +5,12 @@ sealed class ExamEvents {}
 final class LoadQuestionsEvent extends ExamEvents {
   final String examId;
   final int durationMinutes;
+  final String examTitle;
 
   LoadQuestionsEvent({
     required this.examId,
     required this.durationMinutes,
+    this.examTitle = '',
   });
 }
 

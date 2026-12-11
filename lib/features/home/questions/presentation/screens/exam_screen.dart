@@ -54,7 +54,7 @@ class ExamScreen extends StatelessWidget {
                 builder: (_) => const ExitExamDialog(),
               );
               if (shouldPop == true && context.mounted) {
-                context.pop();
+                context.go(Routes.homeScreen);
               }
             },
           ),

@@ -8,6 +8,7 @@ import 'package:exam_app_team_1/features/home/questions/presentation/widgets/ans
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:exam_app_team_1/config/routing/args/exam_screen_arguments.dart';
 
 class ScoreScreen extends StatelessWidget {
   const ScoreScreen({super.key});
@@ -15,6 +16,19 @@ class ScoreScreen extends StatelessWidget {
   void _onExitOrRestart(BuildContext context) {
     context.read<ExamCubit>().onEvent(RestartExamEvent());
     context.go(Routes.homeScreen);
+  }
+
+  void _onStartAgain(BuildContext context) {
+    final cubit = context.read<ExamCubit>();
+
+    context.go(
+      Routes.examScreen,
+      extra: ExamScreenArgs(
+        examId: cubit.examId,
+        durationMinutes: cubit.durationMinutes,
+        examTitle: cubit.examTitle,
+      ),
+    );
   }
 
   @override
@@ -110,11 +124,9 @@ class ScoreScreen extends StatelessWidget {
                               child: CircularProgressIndicator(
                                 value: (result.score / 100).clamp(0.0, 1.0),
                                 strokeWidth: 8,
-                                backgroundColor: AppColors.primary.withValues(alpha: 0.15),
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  result.score >= 50
-                                      ? AppColors.primary
-                                      : AppColors.error,
+                                backgroundColor: AppColors.error,
+                                valueColor: const AlwaysStoppedAnimation<Color>(
+                                  AppColors.primary,
                                 ),
                               ),
                             ),
@@ -196,7 +208,7 @@ class ScoreScreen extends StatelessWidget {
                     ],
                   ),
 
-                  const Spacer(),
+                  const SizedBox(height: 80),
 
                   Column(
                     children: [
@@ -243,7 +255,7 @@ class ScoreScreen extends StatelessWidget {
                         width: double.infinity,
                         height: 48,
                         child: OutlinedButton(
-                          onPressed: () => _onExitOrRestart(context),
+                          onPressed: () => _onStartAgain(context),
                           style: OutlinedButton.styleFrom(
                             side: const BorderSide(color: AppColors.primary),
                             shape: RoundedRectangleBorder(
@@ -263,7 +275,7 @@ class ScoreScreen extends StatelessWidget {
                     ],
                   ),
 
-                  const SizedBox(height: 16),
+                  // const SizedBox(height: 16),
                 ],
               ),
             );

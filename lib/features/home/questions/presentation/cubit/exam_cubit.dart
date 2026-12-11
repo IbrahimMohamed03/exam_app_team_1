@@ -18,6 +18,9 @@ class ExamCubit extends Cubit<ExamState> {
 
   Timer? _timer;
   int _initialDurationMinutes = 0;
+  String examId = '';
+  String examTitle = '';
+  int get durationMinutes => _initialDurationMinutes;
 
   ExamCubit(
     this._getExamQuestionsUseCase,
@@ -27,8 +30,7 @@ class ExamCubit extends Cubit<ExamState> {
   Future<void> onEvent(ExamEvents event) async {
     switch (event) {
       case LoadQuestionsEvent():
-        await _loadQuestions(event.examId, event.durationMinutes);
-        return;
+        await _loadQuestions(event.examId, event.durationMinutes, event.examTitle);        return;
 
       case SelectAnswerEvent():
         _selectAnswer(event.questionId, event.answerKey, event.questionType);
@@ -56,7 +58,9 @@ class ExamCubit extends Cubit<ExamState> {
     }
   }
 
-  Future<void> _loadQuestions(String examId, int durationMinutes) async {
+  Future<void> _loadQuestions(String examId, int durationMinutes, String examTitle) async {
+    this.examId = examId;
+    this.examTitle = examTitle;
     _initialDurationMinutes = durationMinutes;
     _timer?.cancel();
 

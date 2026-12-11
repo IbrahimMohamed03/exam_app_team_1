@@ -76,6 +76,7 @@ class AppRouter {
               ..onEvent(LoadQuestionsEvent(
                 examId: args.examId,
                 durationMinutes: args.durationMinutes,
+                examTitle: args.examTitle,
               )),
             child: ExamScreen(
               examId: args.examId,
