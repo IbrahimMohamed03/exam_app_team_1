@@ -13,6 +13,7 @@
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 import '../../core/storage/token_storage.dart' as _i1001;
 import '../../features/auth/api/api_clients/auth_api_client.dart' as _i775;
@@ -53,6 +54,18 @@ import '../../features/home/questions/domain/usecases/submit_exam_answers_usecas
     as _i751;
 import '../../features/home/questions/presentation/cubit/exam_cubit.dart'
     as _i117;
+import '../../features/home/Results/api/api_clients/results_api_client.dart'
+    as _i878;
+import '../../features/home/Results/api/data_sources/results_data_source_impl.dart'
+    as _i507;
+import '../../features/home/Results/data/datasources/results_data_source.dart'
+    as _i1006;
+import '../../features/home/Results/data/repositories/results_repository_impl.dart'
+    as _i259;
+import '../../features/home/Results/domain/repositories/results_repository.dart'
+    as _i823;
+import '../../features/home/Results/domain/usecases/get_results_usecase.dart'
+    as _i763;
 import '../../features/home/subject/api/api_clients/home_api_client.dart'
     as _i943;
 import '../../features/home/subject/api/data_sources/home_data_source_impl.dart'
@@ -83,22 +96,34 @@ import '../../features/home/subject_exams/presentation/cubit/subject_exams_view_
     as _i697;
 import '../dio/auth_interceptor.dart' as _i839;
 import '../dio/dio.dart' as _i889;
+import 'storage_module.dart' as _i371;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
-  _i174.GetIt init({
+  Future<_i174.GetIt> init({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
-  }) {
+  }) async {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    final storageModule = _$StorageModule();
     final dioModule = _$DioModule();
+    await gh.factoryAsync<_i460.SharedPreferences>(
+      () => storageModule.sharedPreferences,
+      preResolve: true,
+    );
     gh.lazySingleton<_i1001.TokenStorage>(() => _i1001.TokenStorage());
     gh.lazySingleton<_i839.AuthInterceptor>(
       () => _i839.AuthInterceptor(gh<_i1001.TokenStorage>()),
     );
     gh.singleton<_i361.Dio>(() => dioModule.dio(gh<_i839.AuthInterceptor>()));
+    gh.lazySingleton<_i1006.ResultsLocalDataSource>(
+      () => _i507.ResultsLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
+    );
     gh.lazySingleton<_i775.AuthApiClient>(
       () => _i775.AuthApiClient(gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i878.ResultsApiClient>(
+      () => _i878.ResultsApiClient(gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i720.QuestionsApiClient>(
       () => _i720.QuestionsApiClient(gh<_i361.Dio>()),
@@ -124,6 +149,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i933.AuthDataSource>(
       () => _i139.AuthDataSourceImp(gh<_i775.AuthApiClient>()),
     );
+    gh.lazySingleton<_i1006.ResultsRemoteDataSource>(
+      () => _i507.ResultsRemoteDataSourceImpl(gh<_i878.ResultsApiClient>()),
+    );
     gh.lazySingleton<_i787.AuthRepository>(
       () => _i153.AuthRepositoryImpl(
         gh<_i933.AuthDataSource>(),
@@ -138,6 +166,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i751.SubmitExamAnswersUseCase>(
       () => _i751.SubmitExamAnswersUseCase(gh<_i357.QuestionsRepository>()),
+    );
+    gh.lazySingleton<_i823.ResultsRepository>(
+      () => _i259.ResultsRepositoryImpl(
+        gh<_i1006.ResultsRemoteDataSource>(),
+        gh<_i1006.ResultsLocalDataSource>(),
+      ),
     );
     gh.lazySingleton<_i724.CheckLoginStatusUsecase>(
       () => _i724.CheckLoginStatusUsecase(gh<_i787.AuthRepository>()),
@@ -169,6 +203,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i158.GetSubjectExamsUsecase>(
       () => _i158.GetSubjectExamsUsecase(gh<_i171.SubjectExamsRepository>()),
     );
+    gh.factory<_i117.ExamCubit>(
+      () => _i117.ExamCubit(
+        gh<_i189.GetExamQuestionsUseCase>(),
+        gh<_i751.SubmitExamAnswersUseCase>(),
+      ),
+    );
     gh.factory<_i344.ForgotPasswordCubit>(
       () => _i344.ForgotPasswordCubit(
         gh<_i560.ForgotPasswordUsecase>(),
@@ -179,14 +219,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i128.GetSubjectsUsecase>(
       () => _i128.GetSubjectsUsecase(gh<_i1007.HomeRepository>()),
     );
-    gh.factory<_i117.ExamCubit>(
-      () => _i117.ExamCubit(
-        gh<_i189.GetExamQuestionsUseCase>(),
-        gh<_i751.SubmitExamAnswersUseCase>(),
-      ),
-    );
     gh.factory<_i697.SubjectExamsCubit>(
       () => _i697.SubjectExamsCubit(gh<_i158.GetSubjectExamsUsecase>()),
+    );
+    gh.factory<_i763.GetResultsUseCase>(
+      () => _i763.GetResultsUseCase(gh<_i823.ResultsRepository>()),
+    );
+    gh.factory<_i763.GetLocalResultsUseCase>(
+      () => _i763.GetLocalResultsUseCase(gh<_i823.ResultsRepository>()),
+    );
+    gh.factory<_i763.SaveLocalResultUseCase>(
+      () => _i763.SaveLocalResultUseCase(gh<_i823.ResultsRepository>()),
+    );
+    gh.factory<_i763.ClearLocalResultsUseCase>(
+      () => _i763.ClearLocalResultsUseCase(gh<_i823.ResultsRepository>()),
     );
     gh.factory<_i22.SplashCubit>(
       () => _i22.SplashCubit(gh<_i724.CheckLoginStatusUsecase>()),
@@ -197,5 +243,7 @@ extension GetItInjectableX on _i174.GetIt {
     return this;
   }
 }
+
+class _$StorageModule extends _i371.StorageModule {}
 
 class _$DioModule extends _i889.DioModule {}
