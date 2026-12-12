@@ -81,6 +81,11 @@ import '../../features/home/subject_exams/domain/usecases/get_subject_exams_usec
     as _i158;
 import '../../features/home/subject_exams/presentation/cubit/subject_exams_view_model.dart'
     as _i697;
+import '../../features/profile/api/api_clients/profile_client.dart' as _i945;
+import '../../features/profile/api/datasources/profile_data_source_imp.dart'
+    as _i481;
+import '../../features/profile/data/datasources/profile_data_source.dart'
+    as _i406;
 import '../dio/auth_interceptor.dart' as _i839;
 import '../dio/dio.dart' as _i889;
 
@@ -109,6 +114,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i884.SubjectExamsApiClient>(
       () => _i884.SubjectExamsApiClient(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i945.ProfileApiClient>(
+      () => _i945.ProfileApiClient(gh<_i361.Dio>()),
+    );
     gh.lazySingleton<_i692.QuestionsDataSource>(
       () => _i105.QuestionsDataSourceImpl(gh<_i720.QuestionsApiClient>()),
     );
@@ -123,6 +131,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i933.AuthDataSource>(
       () => _i139.AuthDataSourceImp(gh<_i775.AuthApiClient>()),
+    );
+    gh.lazySingleton<_i406.ProfileDataSource>(
+      () => _i481.ProfileDataSourceImp(gh<_i945.ProfileApiClient>()),
     );
     gh.lazySingleton<_i787.AuthRepository>(
       () => _i153.AuthRepositoryImpl(
@@ -169,6 +180,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i158.GetSubjectExamsUsecase>(
       () => _i158.GetSubjectExamsUsecase(gh<_i171.SubjectExamsRepository>()),
     );
+    gh.factory<_i117.ExamCubit>(
+      () => _i117.ExamCubit(
+        gh<_i189.GetExamQuestionsUseCase>(),
+        gh<_i751.SubmitExamAnswersUseCase>(),
+      ),
+    );
     gh.factory<_i344.ForgotPasswordCubit>(
       () => _i344.ForgotPasswordCubit(
         gh<_i560.ForgotPasswordUsecase>(),
@@ -178,12 +195,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i128.GetSubjectsUsecase>(
       () => _i128.GetSubjectsUsecase(gh<_i1007.HomeRepository>()),
-    );
-    gh.factory<_i117.ExamCubit>(
-      () => _i117.ExamCubit(
-        gh<_i189.GetExamQuestionsUseCase>(),
-        gh<_i751.SubmitExamAnswersUseCase>(),
-      ),
     );
     gh.factory<_i697.SubjectExamsCubit>(
       () => _i697.SubjectExamsCubit(gh<_i158.GetSubjectExamsUsecase>()),

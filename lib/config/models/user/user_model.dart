@@ -1,5 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
-import 'package:exam_app_team_1/features/auth/domain/entities/user_entity.dart';
+import 'package:exam_app_team_1/config/entities/user_entity.dart';
 
 part 'user_model.g.dart';
 
