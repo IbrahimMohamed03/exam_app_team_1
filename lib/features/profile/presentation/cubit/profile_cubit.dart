@@ -12,20 +12,16 @@ import 'package:injectable/injectable.dart';
 class ProfileCubit extends Cubit<ProfileState>{
   final GetProfileUsecase _getProfileUsecase;
   ProfileCubit(this._getProfileUsecase) : super(ProfileState());
-  Future<void> onEvent(ProfileEvent event){
-    switch(event){
-      case ProfileEvent():
+  Future<void> onEvent(ProfileEvent event)async {
       _getProfile();
-      
-    }
   }
   Future<void> _getProfile()async{
      emit(state.copyWith(userState: const BaseState(isLoading: true)));
-    BaseResponse<UserEntity> response = await _getProfileUsecase;
+    BaseResponse<UserEntity> response = await _getProfileUsecase();
     switch(response){
        
       case SuccessBaseResponse<UserEntity>():
-       emit(state.copyWith(userState:  BaseState(isLoading: false,data: response, )));
+       emit(state.copyWith(userState:  BaseState(isLoading: false,data: response.data, )));
       case ErrorBaseResponse<UserEntity>():
        emit(state.copyWith(userState:  BaseState(isLoading: false,)));
     }
