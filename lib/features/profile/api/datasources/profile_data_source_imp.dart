@@ -1,5 +1,3 @@
-
-
 import 'package:exam_app_team_1/config/base_response/base_rsponse.dart';
 import 'package:exam_app_team_1/core/utils/safe_call.dart';
 import 'package:exam_app_team_1/features/profile/api/api_clients/profile_client.dart';
