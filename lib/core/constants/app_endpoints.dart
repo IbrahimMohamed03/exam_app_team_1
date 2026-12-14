@@ -28,4 +28,7 @@ class AppEndpoints {
   // Questions
   static const String getQuestions = 'questions';
   static const String checkQuestions = 'questions/check';
+
+  static const String editProfile ='editProfile';
+  static const String profile ='Profile';
 }
