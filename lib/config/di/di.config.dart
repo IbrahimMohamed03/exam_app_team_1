@@ -86,6 +86,13 @@ import '../../features/profile/api/datasources/profile_data_source_imp.dart'
     as _i481;
 import '../../features/profile/data/datasources/profile_data_source.dart'
     as _i406;
+import '../../features/profile/data/repositories/profile_repository_imp.dart'
+    as _i280;
+import '../../features/profile/domain/repositories/profile_repository.dart'
+    as _i894;
+import '../../features/profile/domain/usecases/get_profile_usecase.dart'
+    as _i965;
+import '../../features/profile/presentation/cubit/profile_cubit.dart' as _i36;
 import '../dio/auth_interceptor.dart' as _i839;
 import '../dio/dio.dart' as _i889;
 
@@ -144,6 +151,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1007.HomeRepository>(
       () => _i429.HomeRepositoryImpl(gh<_i729.HomeDataSource>()),
     );
+    gh.lazySingleton<_i894.ProfileRepository>(
+      () => _i280.ProfileRepositoryImp(gh<_i406.ProfileDataSource>()),
+    );
     gh.lazySingleton<_i189.GetExamQuestionsUseCase>(
       () => _i189.GetExamQuestionsUseCase(gh<_i357.QuestionsRepository>()),
     );
@@ -174,6 +184,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i941.RegisterUsecase>(),
       ),
     );
+    gh.lazySingleton<_i965.GetProfileUsecase>(
+      () => _i965.GetProfileUsecase(gh<_i894.ProfileRepository>()),
+    );
     gh.lazySingleton<_i171.SubjectExamsRepository>(
       () => _i516.SubjectExamsRepositoryImp(gh<_i852.SubjectExamsDataSource>()),
     );
@@ -185,6 +198,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i189.GetExamQuestionsUseCase>(),
         gh<_i751.SubmitExamAnswersUseCase>(),
       ),
+    );
+    gh.factory<_i36.ProfileCubit>(
+      () => _i36.ProfileCubit(gh<_i965.GetProfileUsecase>()),
     );
     gh.factory<_i344.ForgotPasswordCubit>(
       () => _i344.ForgotPasswordCubit(

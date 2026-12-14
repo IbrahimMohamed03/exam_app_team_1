@@ -12,7 +12,7 @@ part 'profile_client.g.dart';
 abstract class ProfileApiClient {
   @factoryMethod
   factory ProfileApiClient(Dio dio) = _ProfileApiClient;
-  @GET(AppEndpoints.profile)
+  @GET(AppEndpoints.getLoggedUser)
   Future<ProfileModel>getProfileData();
 
   @PUT(AppEndpoints.editProfile)
