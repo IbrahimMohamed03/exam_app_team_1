@@ -1,6 +1,7 @@
 class UiStrings {
   UiStrings._();
 
+  static const String update = 'Update';
   static const String Login = "Login";
   static const String Email = "Email";
   static const String EnterYourEmail = "Enter your email";

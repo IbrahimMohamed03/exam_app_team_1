@@ -30,5 +30,5 @@ class AppEndpoints {
   static const String checkQuestions = 'questions/check';
 
   static const String editProfile ='editProfile';
-  static const String profile ='Profile';
+ 
 }

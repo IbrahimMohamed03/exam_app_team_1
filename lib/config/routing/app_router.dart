@@ -14,7 +14,6 @@ import 'package:exam_app_team_1/features/auth/presentation/screens/register_scre
 import 'package:exam_app_team_1/features/auth/presentation/screens/reset_password_screen.dart';
 import 'package:exam_app_team_1/features/auth/presentation/screens/splash_screen.dart';
 import 'package:exam_app_team_1/features/auth/presentation/screens/verification_code_screen.dart';
-import 'package:exam_app_team_1/features/fake_profile_screen.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/cubit/exam_cubit.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/cubit/exam_events.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/screens/exam_screen.dart';
@@ -26,6 +25,10 @@ import 'package:exam_app_team_1/features/home/subject/presentation/screens/home_
 import 'package:exam_app_team_1/features/home/subject_exams/presentation/cubit/subject_exams_event.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/presentation/cubit/subject_exams_view_model.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/presentation/screens/subject_exams_screen.dart';
+import 'package:exam_app_team_1/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:exam_app_team_1/features/profile/presentation/cubit/profile_events.dart';
+import 'package:exam_app_team_1/features/profile/presentation/screens/profile_screen.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -131,10 +134,12 @@ class AppRouter {
               child: HomeScreen(),
             ),
           ),
-          GoRoute(
-            path: Routes.profile,
-            builder: (context, state) => ProfileScreen(),
-          ),
+          GoRoute(path: Routes.profile,
+          builder: (context, state)=> BlocProvider(
+            create: (_)=>getIt<ProfileCubit>()..onEvent(GetProfileEvent(),),
+            child: ProfileScreen(),
+            )
+          )
         ],
       ),
       GoRoute(
@@ -146,6 +151,8 @@ class AppRouter {
         child: SubjectExamsScreen(subjectName: args.subjectName, subjectIcon: args.subjectIcon,),);
       }
         ),
+
+        
       
     ],
   );
