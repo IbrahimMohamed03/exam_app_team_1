@@ -27,6 +27,7 @@ import '../../features/auth/domain/usecases/check_login_status_usecase.dart'
 import '../../features/auth/domain/usecases/forgot_password_usecase.dart'
     as _i560;
 import '../../features/auth/domain/usecases/login_usecase.dart' as _i188;
+import '../../features/auth/domain/usecases/logout_usecase.dart' as _i48;
 import '../../features/auth/domain/usecases/register_usecase.dart' as _i941;
 import '../../features/auth/domain/usecases/reset_password_usecase.dart'
     as _i474;
@@ -198,6 +199,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i188.LoginUsecase>(
       () => _i188.LoginUsecase(gh<_i787.AuthRepository>()),
     );
+    gh.lazySingleton<_i48.LogoutUsecase>(
+      () => _i48.LogoutUsecase(gh<_i787.AuthRepository>()),
+    );
     gh.lazySingleton<_i941.RegisterUsecase>(
       () => _i941.RegisterUsecase(gh<_i787.AuthRepository>()),
     );
@@ -206,12 +210,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i694.VerifyResetCodeUsecase>(
       () => _i694.VerifyResetCodeUsecase(gh<_i787.AuthRepository>()),
-    );
-    gh.factory<_i546.AuthCubit>(
-      () => _i546.AuthCubit(
-        gh<_i188.LoginUsecase>(),
-        gh<_i941.RegisterUsecase>(),
-      ),
     );
     gh.lazySingleton<_i965.GetProfileUsecase>(
       () => _i965.GetProfileUsecase(gh<_i894.ProfileRepository>()),
@@ -255,6 +253,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i22.SplashCubit>(
       () => _i22.SplashCubit(gh<_i724.CheckLoginStatusUsecase>()),
+    );
+    gh.factory<_i546.AuthCubit>(
+      () => _i546.AuthCubit(
+        gh<_i188.LoginUsecase>(),
+        gh<_i941.RegisterUsecase>(),
+        gh<_i48.LogoutUsecase>(),
+      ),
     );
     gh.factory<_i321.ProfileChangePasswordCubit>(
       () => _i321.ProfileChangePasswordCubit(

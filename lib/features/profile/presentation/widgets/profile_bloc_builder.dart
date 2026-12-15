@@ -1,3 +1,4 @@
+import 'package:exam_app_team_1/config/routing/routes.dart';
 import 'package:exam_app_team_1/core/constants/image_paths.dart';
 import 'package:exam_app_team_1/core/constants/media_query.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
@@ -25,7 +26,7 @@ class _ProfileBlocBuilderState extends State<ProfileBlocBuilder> {
     TextEditingController firstNameController = TextEditingController();
     TextEditingController lastNameController = TextEditingController();
     TextEditingController emailController = TextEditingController();
-    TextEditingController passwordController = TextEditingController();
+    
     TextEditingController phoneController = TextEditingController();
      
 
@@ -69,6 +70,7 @@ class _ProfileBlocBuilderState extends State<ProfileBlocBuilder> {
       lastNameController.addListener(checkForChanges);
       phoneController.addListener(checkForChanges);
       emailController.addListener(checkForChanges);
+      
     }
 
       @override
@@ -78,6 +80,7 @@ class _ProfileBlocBuilderState extends State<ProfileBlocBuilder> {
     lastNameController.dispose();
     emailController.dispose();
     phoneController.dispose();
+    
     super.dispose();
   }
 
@@ -86,6 +89,7 @@ class _ProfileBlocBuilderState extends State<ProfileBlocBuilder> {
     
     final width = context.screenWidth;
     final height = context.screenHeight;
+    final theme = Theme.of(context);
     return BlocBuilder<ProfileCubit, ProfileState>(
       builder: (context, state) {
         final userState = state.userState;
@@ -173,18 +177,24 @@ SizedBox(height: height * 0.02),
 // Phone number
 Row(
   children: [
-    TextFormField(
-      controller: passwordController,
-      decoration: const InputDecoration(
-      labelText: UiStrings.password,
+    Expanded(
+      child: TextFormField(
+        initialValue: "******",
+        decoration: const InputDecoration(
+          labelText: UiStrings.password,
+        ),
       ),
     ),
+    const SizedBox(width: 12),
     InkWell(
-      child: Text(UiStrings.change),
-      onTap: (){
-        GoRoute(path: )
+      child: Text(
+        UiStrings.change,
+        style: theme.textTheme.titleLarge,
+      ),
+      onTap: () {
+        context.go(Routes.profileChangePassword);
       },
-    )
+    ),
   ],
 ),
 // Phone number
@@ -196,7 +206,6 @@ TextFormField(
 ),
 
               SizedBox(height: height * 0.04),
-
               // Update button
               SizedBox(
                 width: double.infinity,
@@ -207,8 +216,9 @@ TextFormField(
                       return;
                     }
                     context.read<ProfileCubit>()..onEvent(
-                      EditProfileEvent(
-                        params: EditProfileParams(firstName: firstNameController.text, lastName: lastNameController.text, username: userNameController.text, phone: phoneController.text, email: emailController.text)
+                EditProfileEvent(
+                 params: EditProfileParams(
+                  firstName: firstNameController.text, lastName: lastNameController.text, username: userNameController.text, phone: phoneController.text, email: emailController.text)
                       ));
                   }: null,
                   child: const Text(UiStrings.update),

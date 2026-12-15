@@ -29,6 +29,10 @@ class AppTheme{
         ),
 
         textTheme: TextTheme(
+          titleLarge: TextStyle(
+            fontSize: 12,
+            color: AppColors.primary
+          ),
           headlineSmall: TextStyle(
             fontSize: 16,
             color: AppColors.dontHaveAnAccount
