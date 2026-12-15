@@ -21,7 +21,7 @@ class ProfileCubit extends Cubit<ProfileState>{
         _getProfile();
         case EditProfileEvent():
         _editProfileUsecase(event.params);
-      }
+      }     
   }
   Future<void> _getProfile() async {
   emit(

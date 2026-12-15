@@ -107,8 +107,9 @@ class UiStrings {
   static const String Finish = "Finish";
   static const String ExamScore = "Exam score";
   static const String NoScoreAvailable = "No score available.";
+  static const String currentPassword = "current password";
 
   // Profile Screen Strings
-static const String FailedToLoadProfile = "Failed to load profile";
+  static const String FailedToLoadProfile = "Failed to load profile";
 
 }
