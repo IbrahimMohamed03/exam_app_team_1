@@ -23,28 +23,48 @@ class ProfileCubit extends Cubit<ProfileState>{
         _editProfileUsecase(event.params);
       }
   }
-  Future<void> _getProfile()async{
-     emit(state.copyWith(userState: const BaseState(isLoading: true)));
-    BaseResponse<UserEntity> response = await _getProfileUsecase();
-    switch(response){
-       
-      case SuccessBaseResponse<UserEntity>():
-       emit(state.copyWith(userState:  BaseState(isLoading: false,data: response.data, )));
-      case ErrorBaseResponse<UserEntity>():
-       emit(state.copyWith(userState:  BaseState(isLoading: false,)));
-    }
-    
+  Future<void> _getProfile() async {
+  emit(
+    state.copyWith(
+      userState: state.userState.copyWith(
+        isLoading: true,
+      ),
+    ),
+  );
+
+  BaseResponse<UserEntity> response = await _getProfileUsecase();
+
+  switch (response) {
+    case SuccessBaseResponse<UserEntity>():
+      emit(
+        state.copyWith(
+          userState: state.userState.copyWith(
+            isLoading: false,
+            data: response.data,
+          ),
+        ),
+      );
+
+    case ErrorBaseResponse<UserEntity>():
+      emit(
+        state.copyWith(
+          userState: state.userState.copyWith(
+            isLoading: false,
+          ),
+        ),
+      );
   }
+}
 
   Future<void> _editProfile(EditProfileParams params)async{
-     emit(state.copyWith(userState: const BaseState(isLoading: true)));
+     emit(state.copyWith(userState: state.userState.copyWith(isLoading: true)));
     BaseResponse<UserEntity> response = await _editProfileUsecase(params);
     switch(response){
        
       case SuccessBaseResponse<UserEntity>():
-       emit(state.copyWith(userState:  BaseState(isLoading: false,data: response.data, )));
+       emit(state.copyWith(userState:  state.userState.copyWith(isLoading: false,data: response.data, )));
       case ErrorBaseResponse<UserEntity>():
-       emit(state.copyWith(userState:  BaseState(isLoading: false,)));
+       emit(state.copyWith(userState:  state.userState.copyWith(isLoading: false,)));
     }
     
   }
