@@ -1,5 +1,3 @@
-
-
 import 'package:exam_app_team_1/core/constants/media_query.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
 import 'package:exam_app_team_1/features/auth/presentation/cubit/forgot_password/forgot_password_cubit.dart';
@@ -58,7 +56,6 @@ class _ResetPasswordFormState extends State<PrfoileChangePasswordForm> {
                 const ResetPasswordHeader(),
 
                 SizedBox(height: context.screenHeight * 0.03),
-
                 SizedBox(height: context.screenHeight * 0.04),
 
                 TextFormField(

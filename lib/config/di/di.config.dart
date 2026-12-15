@@ -90,6 +90,14 @@ import '../../features/profile/change_password/api/datasources/change_password_d
     as _i882;
 import '../../features/profile/change_password/data/datasources/change_password_datasource.dart'
     as _i505;
+import '../../features/profile/change_password/data/repositories/change_password_repository_imp.dart'
+    as _i587;
+import '../../features/profile/change_password/domain/repositories/change_password_repository.dart'
+    as _i586;
+import '../../features/profile/change_password/domain/usecases/change_password_usecase.dart'
+    as _i210;
+import '../../features/profile/change_password/presentation/cubit/profile_change_password_view_model.dart'
+    as _i321;
 import '../../features/profile/data/datasources/profile_data_source.dart'
     as _i406;
 import '../../features/profile/data/repositories/profile_repository_imp.dart'
@@ -176,6 +184,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i751.SubmitExamAnswersUseCase>(
       () => _i751.SubmitExamAnswersUseCase(gh<_i357.QuestionsRepository>()),
     );
+    gh.lazySingleton<_i586.ChangePasswordRepository>(
+      () => _i587.ChangePasswordRepositoryImp(
+        gh<_i505.ChangePasswordDatasource>(),
+      ),
+    );
     gh.lazySingleton<_i724.CheckLoginStatusUsecase>(
       () => _i724.CheckLoginStatusUsecase(gh<_i787.AuthRepository>()),
     );
@@ -237,8 +250,16 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i697.SubjectExamsCubit>(
       () => _i697.SubjectExamsCubit(gh<_i158.GetSubjectExamsUsecase>()),
     );
+    gh.factory<_i210.ChangePasswordUsecase>(
+      () => _i210.ChangePasswordUsecase(gh<_i586.ChangePasswordRepository>()),
+    );
     gh.factory<_i22.SplashCubit>(
       () => _i22.SplashCubit(gh<_i724.CheckLoginStatusUsecase>()),
+    );
+    gh.factory<_i321.ProfileChangePasswordCubit>(
+      () => _i321.ProfileChangePasswordCubit(
+        changePasswordUsecase: gh<_i210.ChangePasswordUsecase>(),
+      ),
     );
     gh.factory<_i481.HomeCubit>(
       () => _i481.HomeCubit(gh<_i128.GetSubjectsUsecase>()),

@@ -7,6 +7,7 @@ import 'package:exam_app_team_1/features/profile/presentation/cubit/profile_even
 import 'package:exam_app_team_1/features/profile/presentation/cubit/profile_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class ProfileBlocBuilder extends StatefulWidget {
   const ProfileBlocBuilder({super.key});
@@ -24,6 +25,7 @@ class _ProfileBlocBuilderState extends State<ProfileBlocBuilder> {
     TextEditingController firstNameController = TextEditingController();
     TextEditingController lastNameController = TextEditingController();
     TextEditingController emailController = TextEditingController();
+    TextEditingController passwordController = TextEditingController();
     TextEditingController phoneController = TextEditingController();
      
 
@@ -168,6 +170,23 @@ TextFormField(
 
 SizedBox(height: height * 0.02),
 
+// Phone number
+Row(
+  children: [
+    TextFormField(
+      controller: passwordController,
+      decoration: const InputDecoration(
+      labelText: UiStrings.password,
+      ),
+    ),
+    InkWell(
+      child: Text(UiStrings.change),
+      onTap: (){
+        GoRoute(path: )
+      },
+    )
+  ],
+),
 // Phone number
 TextFormField(
   controller: phoneController,
