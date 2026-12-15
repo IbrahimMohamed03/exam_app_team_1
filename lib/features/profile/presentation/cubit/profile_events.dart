@@ -16,9 +16,4 @@ class EditProfileEvent extends ProfileEvents{
   );
 }
 
-class changePasswordEvent extends ProfileEvents{
-  ChangePasswordParams params;
-  changePasswordEvent(
-    {required this.params}
-  );
-}
+

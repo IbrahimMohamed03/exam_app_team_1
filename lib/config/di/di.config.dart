@@ -84,6 +84,12 @@ import '../../features/home/subject_exams/presentation/cubit/subject_exams_view_
 import '../../features/profile/api/api_clients/profile_client.dart' as _i945;
 import '../../features/profile/api/datasources/profile_data_source_imp.dart'
     as _i481;
+import '../../features/profile/change_password/api/api_clients/change_password_api_client.dart'
+    as _i233;
+import '../../features/profile/change_password/api/datasources/change_password_datasource_imp.dart'
+    as _i882;
+import '../../features/profile/change_password/data/datasources/change_password_datasource.dart'
+    as _i505;
 import '../../features/profile/data/datasources/profile_data_source.dart'
     as _i406;
 import '../../features/profile/data/repositories/profile_repository_imp.dart'
@@ -126,6 +132,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i945.ProfileApiClient>(
       () => _i945.ProfileApiClient(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i233.ChangePasswordApiClient>(
+      () => _i233.ChangePasswordApiClient(gh<_i361.Dio>()),
+    );
     gh.lazySingleton<_i692.QuestionsDataSource>(
       () => _i105.QuestionsDataSourceImpl(gh<_i720.QuestionsApiClient>()),
     );
@@ -143,6 +152,11 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i406.ProfileDataSource>(
       () => _i481.ProfileDataSourceImp(gh<_i945.ProfileApiClient>()),
+    );
+    gh.lazySingleton<_i505.ChangePasswordDatasource>(
+      () => _i882.ChangePasswordDatasourceImp(
+        gh<_i233.ChangePasswordApiClient>(),
+      ),
     );
     gh.lazySingleton<_i787.AuthRepository>(
       () => _i153.AuthRepositoryImpl(
