@@ -177,26 +177,32 @@ SizedBox(height: height * 0.02),
 // Phone number
 Row(
   children: [
-    Expanded(
+   Expanded(
       child: TextFormField(
-        initialValue: "******",
-        decoration: const InputDecoration(
+        initialValue: UiStrings.stars,
+        readOnly: true,
+        obscureText: true,
+        decoration:  InputDecoration(
+          suffix: InkWell(
+      onTap: () {
+        context.go(Routes.profileChangePassword);
+      },
+      child: Text(
+        UiStrings.change,
+        style: theme.textTheme.titleLarge?.copyWith(
+          fontWeight: FontWeight.w600
+        ),
+      ),
+    ),
           labelText: UiStrings.password,
         ),
       ),
     ),
     const SizedBox(width: 12),
-    InkWell(
-      child: Text(
-        UiStrings.change,
-        style: theme.textTheme.titleLarge,
-      ),
-      onTap: () {
-        context.go(Routes.profileChangePassword);
-      },
-    ),
+    
   ],
 ),
+ SizedBox(height: context.screenHeight * 0.02),
 // Phone number
 TextFormField(
   controller: phoneController,

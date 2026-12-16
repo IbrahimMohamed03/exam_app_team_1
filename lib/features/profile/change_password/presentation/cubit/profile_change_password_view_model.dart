@@ -20,14 +20,14 @@ class ProfileChangePasswordCubit extends Cubit<ProfileChangePasswordState>{
   }
   
   Future<void> _changePassword(ChangePasswordParams params)async{
-     emit(state.copyWith(profileChangePasswordState: state.profileChangePasswordState.copyWith(isLoading: true)));
+     emit(state.copyWith(profileChangePasswordState: state.profileChangePasswordState.copyWith(isLoading: true,errMsg: null,isSuccess: false)));
     BaseResponse response = await _changePasswordUsecase(params);
     switch(response){
        
       case SuccessBaseResponse():
-       emit(state.copyWith(profileChangePasswordState:  state.profileChangePasswordState.copyWith(isLoading: false,data: response.data, )));
+       emit(state.copyWith(profileChangePasswordState:  state.profileChangePasswordState.copyWith(isLoading: false,data: response.data, errMsg: null,isSuccess: true,)));
       case ErrorBaseResponse():
-       emit(state.copyWith(profileChangePasswordState:  state.profileChangePasswordState.copyWith(isLoading: false,)));
+       emit(state.copyWith(profileChangePasswordState:  state.profileChangePasswordState.copyWith(isLoading: false,errMsg: response.errorMsg,isSuccess: false)));
     }
   }
 }
