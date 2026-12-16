@@ -185,8 +185,8 @@ Row(
         decoration:  InputDecoration(
           suffix: InkWell(
       onTap: () {
-        context.go(Routes.profileChangePassword);
-      },
+  context.push(Routes.profileChangePassword);
+},
       child: Text(
         UiStrings.change,
         style: theme.textTheme.titleLarge?.copyWith(
