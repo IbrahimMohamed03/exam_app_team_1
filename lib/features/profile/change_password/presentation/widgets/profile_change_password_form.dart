@@ -66,7 +66,7 @@ class _ResetPasswordFormState extends State<ProfileChangePasswordForm> {
 
                 TextFormField(
                   controller: _oldPasswordController,
-                  obscureText: false,
+                  obscureText: true,
                   decoration: InputDecoration(
                   labelText: UiStrings.currentPassword,
                   hintText: UiStrings.EnterCurrentPassword
