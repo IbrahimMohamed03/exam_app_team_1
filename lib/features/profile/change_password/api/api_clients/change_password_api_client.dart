@@ -8,7 +8,7 @@ import 'package:retrofit/retrofit.dart';
 part 'change_password_api_client.g.dart';
 
 @RestApi()
-@LazySingleton()
+@Injectable()
 
 abstract class ChangePasswordApiClient {
   @factoryMethod

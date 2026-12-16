@@ -6,7 +6,7 @@ import 'package:exam_app_team_1/features/profile/change_password/data/datasource
 import 'package:exam_app_team_1/features/profile/change_password/domain/entities/change_password_params.dart';
 import 'package:injectable/injectable.dart';
 
-@LazySingleton(as: ChangePasswordDatasource)
+@Injectable(as: ChangePasswordDatasource)
 class ChangePasswordDatasourceImp implements ChangePasswordDatasource{
   final ChangePasswordApiClient changePasswordApiClient;
   ChangePasswordDatasourceImp(this.changePasswordApiClient);
