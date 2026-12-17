@@ -5,6 +5,7 @@ import 'package:exam_app_team_1/config/entities/user_entity.dart';
 import 'package:exam_app_team_1/features/auth/domain/params/login_params.dart';
 import 'package:exam_app_team_1/features/auth/domain/params/register_params.dart';
 import 'package:exam_app_team_1/features/auth/domain/usecases/login_usecase.dart';
+import 'package:exam_app_team_1/features/auth/domain/usecases/logout_usecase.dart';
 import 'package:exam_app_team_1/features/auth/domain/usecases/register_usecase.dart';
 import 'package:exam_app_team_1/features/auth/presentation/cubit/auth/auth_events.dart';
 import 'package:exam_app_team_1/features/auth/presentation/cubit/auth/auth_state.dart';
@@ -13,8 +14,9 @@ import 'package:injectable/injectable.dart';
 
 @Injectable()
 class AuthCubit extends Cubit<AuthState> {
-  final LoginUsecase loginUsecase;
-  final RegisterUsecase registerUsecase;
+  final LoginUsecase _loginUsecase;
+  final RegisterUsecase _registerUsecase;
+  final LogoutUsecase _logoutUsecase;
 
   TextEditingController registerEmailController = TextEditingController();
   TextEditingController registerPasswordController = TextEditingController();
@@ -23,7 +25,7 @@ class AuthCubit extends Cubit<AuthState> {
   TextEditingController registerLastNameController = TextEditingController();
   TextEditingController registerPhoneController = TextEditingController();
 
-  AuthCubit(this.loginUsecase, this.registerUsecase) : super(const AuthState());
+  AuthCubit(this._loginUsecase, this._registerUsecase, this._logoutUsecase) : super(const AuthState());
 
   Future<void> onEvent(AuthEvents event) async {
     switch (event) {
@@ -47,7 +49,7 @@ class AuthCubit extends Cubit<AuthState> {
       userState: const BaseState(isLoading: true),
     ));
 
-    BaseResponse<UserEntity>? response = await loginUsecase(params);
+    BaseResponse<UserEntity>? response = await _loginUsecase(params);
     switch (response) {
       case SuccessBaseResponse<UserEntity>():
         emit(state.copyWith(
@@ -66,11 +68,21 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
+
+  Future<void> _logout() async {
+  emit(state.copyWith(
+    userState: const BaseState(isLoading: true),
+  ));
+
+  await _logoutUsecase();
+
+}
+
   Future<void> _register(RegisterParams params) async {
 
     emit(state.copyWith(userState: state.userState.copyWith(isLoading: true, errMsg: null)));
 
-    BaseResponse<UserEntity>? response = await registerUsecase(params);
+    BaseResponse<UserEntity>? response = await _registerUsecase(params);
     switch (response) {
       case SuccessBaseResponse<UserEntity>():
         emit(state.copyWith(

@@ -1,6 +1,9 @@
 class UiStrings {
   UiStrings._();
-
+  static const String EnterCurrentPassword = 'Enter the current password';
+  static const String update = 'Update';
+  static const String stars = '*******';
+  static const String change = 'Change';
   static const String Login = "Login";
   static const String Email = "Email";
   static const String EnterYourEmail = "Enter your email";
@@ -106,4 +109,9 @@ class UiStrings {
   static const String Finish = "Finish";
   static const String ExamScore = "Exam score";
   static const String NoScoreAvailable = "No score available.";
+  static const String currentPassword = "current password";
+
+  // Profile Screen Strings
+  static const String FailedToLoadProfile = "Failed to load profile";
+
 }
