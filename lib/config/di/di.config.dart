@@ -141,7 +141,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i945.ProfileApiClient>(
       () => _i945.ProfileApiClient(gh<_i361.Dio>()),
     );
-    gh.lazySingleton<_i233.ChangePasswordApiClient>(
+    gh.factory<_i233.ChangePasswordApiClient>(
       () => _i233.ChangePasswordApiClient(gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i692.QuestionsDataSource>(
@@ -162,7 +162,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i406.ProfileDataSource>(
       () => _i481.ProfileDataSourceImp(gh<_i945.ProfileApiClient>()),
     );
-    gh.lazySingleton<_i505.ChangePasswordDatasource>(
+    gh.factory<_i505.ChangePasswordDatasource>(
       () => _i882.ChangePasswordDatasourceImp(
         gh<_i233.ChangePasswordApiClient>(),
       ),
@@ -185,7 +185,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i751.SubmitExamAnswersUseCase>(
       () => _i751.SubmitExamAnswersUseCase(gh<_i357.QuestionsRepository>()),
     );
-    gh.lazySingleton<_i586.ChangePasswordRepository>(
+    gh.factory<_i586.ChangePasswordRepository>(
       () => _i587.ChangePasswordRepositoryImp(
         gh<_i505.ChangePasswordDatasource>(),
       ),
@@ -198,9 +198,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i188.LoginUsecase>(
       () => _i188.LoginUsecase(gh<_i787.AuthRepository>()),
-    );
-    gh.lazySingleton<_i48.LogoutUsecase>(
-      () => _i48.LogoutUsecase(gh<_i787.AuthRepository>()),
     );
     gh.lazySingleton<_i941.RegisterUsecase>(
       () => _i941.RegisterUsecase(gh<_i787.AuthRepository>()),

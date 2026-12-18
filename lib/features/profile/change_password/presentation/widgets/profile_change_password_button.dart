@@ -39,7 +39,7 @@ class ProfileChangePasswordButton extends StatelessWidget {
         } else if (passwordState.isSuccess ==true) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('Password changed successfully'),
+              content: Text(UiStrings.passwordChanged),
               backgroundColor: Colors.green,
             ),
           );
