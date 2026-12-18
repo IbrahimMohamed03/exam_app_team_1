@@ -1,23 +1,23 @@
-
-
 import 'package:exam_app_team_1/core/constants/media_query.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
-import 'package:exam_app_team_1/features/auth/presentation/cubit/forgot_password/forgot_password_cubit.dart';
-import 'package:exam_app_team_1/features/auth/presentation/cubit/forgot_password/forgot_password_events.dart';
 import 'package:exam_app_team_1/features/auth/presentation/widgets/reset_password/reset_password_button.dart';
 import 'package:exam_app_team_1/features/auth/presentation/widgets/reset_password/reset_password_fields.dart';
 import 'package:exam_app_team_1/features/auth/presentation/widgets/reset_password/reset_password_header.dart';
+import 'package:exam_app_team_1/features/profile/change_password/domain/entities/change_password_params.dart';
+import 'package:exam_app_team_1/features/profile/change_password/presentation/cubit/profile_change_password_events.dart';
+import 'package:exam_app_team_1/features/profile/change_password/presentation/cubit/profile_change_password_view_model.dart';
+import 'package:exam_app_team_1/features/profile/change_password/presentation/widgets/profile_change_password_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class PrfoileChangePasswordForm extends StatefulWidget {
-  const PrfoileChangePasswordForm({super.key});
+class ProfileChangePasswordForm extends StatefulWidget {
+  const ProfileChangePasswordForm({super.key});
 
   @override
-  State<PrfoileChangePasswordForm> createState() => _ResetPasswordFormState();
+  State<ProfileChangePasswordForm> createState() => _ResetPasswordFormState();
 }
 
-class _ResetPasswordFormState extends State<PrfoileChangePasswordForm> {
+class _ResetPasswordFormState extends State<ProfileChangePasswordForm> {
   final _formKey = GlobalKey<FormState>();
 
   final TextEditingController _newPasswordController =TextEditingController();
@@ -32,14 +32,18 @@ class _ResetPasswordFormState extends State<PrfoileChangePasswordForm> {
   }
 
   void _onSubmit() {
-    if (!(_formKey.currentState?.validate() ?? false)) return;
+  if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    context.read<ForgotPasswordCubit>().onEvent(
-      SubmitResetPasswordEvent(
-        newPassword: _newPasswordController.text,
+  context.read<ProfileChangePasswordCubit>().onEvent(
+    ChangePasswordEvent(
+      params: ChangePasswordParams(
+        confirmNewPassword: _confirmPasswordController.text, 
+        currentPassword: _oldPasswordController.text, 
+        newPassword: _newPasswordController.text
       ),
-    );
-  }
+    ),
+  );
+}
 
   @override
   Widget build(BuildContext context) {
@@ -58,15 +62,17 @@ class _ResetPasswordFormState extends State<PrfoileChangePasswordForm> {
                 const ResetPasswordHeader(),
 
                 SizedBox(height: context.screenHeight * 0.03),
-
                 SizedBox(height: context.screenHeight * 0.04),
 
                 TextFormField(
                   controller: _oldPasswordController,
+                  obscureText: true,
                   decoration: InputDecoration(
-                  labelText: UiStrings.currentPassword
+                  labelText: UiStrings.currentPassword,
+                  hintText: UiStrings.EnterCurrentPassword
                   ),
                 ),
+                 SizedBox(height: context.screenHeight * 0.04),
                 ResetPasswordFields(
                   newPasswordController: _newPasswordController,
                   confirmPasswordController: _confirmPasswordController,
@@ -74,7 +80,7 @@ class _ResetPasswordFormState extends State<PrfoileChangePasswordForm> {
 
                 SizedBox(height: context.screenHeight * 0.075),
 
-                ResetPasswordButton(
+                ProfileChangePasswordButton(
                   onPressed: _onSubmit,
                 ),
 

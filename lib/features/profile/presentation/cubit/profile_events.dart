@@ -1,5 +1,4 @@
 
-import 'package:exam_app_team_1/features/profile/domain/entities/change_password_params.dart';
 import 'package:exam_app_team_1/features/profile/domain/entities/edit_profile_params.dart';
 
 sealed class ProfileEvents {
