@@ -1,3 +1,4 @@
+import 'package:exam_app_team_1/config/regex/regex_handler.dart';
 import 'package:exam_app_team_1/config/routing/routes.dart';
 import 'package:exam_app_team_1/core/constants/image_paths.dart';
 import 'package:exam_app_team_1/core/constants/media_query.dart';
@@ -131,6 +132,9 @@ class _ProfileBlocBuilderState extends State<ProfileBlocBuilder> {
 // Username
               // Username
 TextFormField(
+  validator: (val){
+         return RegexHandler.validateUsername(val);
+        },
   controller: userNameController,
   decoration: const InputDecoration(
     labelText: UiStrings.UserName,
@@ -144,6 +148,9 @@ Row(
   children: [
     Expanded(
       child: TextFormField(
+        validator: (val){
+         return RegexHandler.validateName(val, firstNameController.text);
+        },
         controller: firstNameController,
         decoration: const InputDecoration(
           labelText: UiStrings.FirstName,
@@ -153,6 +160,9 @@ Row(
     SizedBox(width: width * 0.03),
     Expanded(
       child: TextFormField(
+        validator: (val){
+         return RegexHandler.validateName(val, lastNameController.text);
+        },
         controller: lastNameController,
         decoration: const InputDecoration(
           labelText: UiStrings.LastName,
@@ -166,6 +176,9 @@ SizedBox(height: height * 0.02),
 
 // Email
 TextFormField(
+  validator: (val){
+         return RegexHandler.validateEmail(val);
+        },
   controller: emailController,
   decoration: const InputDecoration(
     labelText: UiStrings.Email,
@@ -205,6 +218,9 @@ Row(
  SizedBox(height: context.screenHeight * 0.02),
 // Phone number
 TextFormField(
+  validator: (val){
+         return RegexHandler.validatePhone(val);
+        },
   controller: phoneController,
   decoration: const InputDecoration(
     labelText: UiStrings.PhoneNumber,
