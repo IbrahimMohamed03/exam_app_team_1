@@ -1,21 +1,89 @@
-
 import 'package:exam_app_team_1/core/constants/image_paths.dart';
 import 'package:exam_app_team_1/core/constants/media_query.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
+import 'package:exam_app_team_1/features/profile/domain/entities/edit_profile_params.dart';
 import 'package:exam_app_team_1/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:exam_app_team_1/features/profile/presentation/cubit/profile_events.dart';
 import 'package:exam_app_team_1/features/profile/presentation/cubit/profile_state.dart';
-import 'package:exam_app_team_1/features/profile/presentation/widgets/profile_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class ProfileBlocBuilder extends StatelessWidget {
+class ProfileBlocBuilder extends StatefulWidget {
   const ProfileBlocBuilder({super.key});
 
   @override
+  State<ProfileBlocBuilder> createState() => _ProfileBlocBuilderState();
+}
+
+class _ProfileBlocBuilderState extends State<ProfileBlocBuilder> {
+
+    final _formKey = GlobalKey<FormState>();
+     bool _controllersInitialized = false;
+
+    TextEditingController userNameController = TextEditingController();
+    TextEditingController firstNameController = TextEditingController();
+    TextEditingController lastNameController = TextEditingController();
+    TextEditingController emailController = TextEditingController();
+    TextEditingController phoneController = TextEditingController();
+     
+
+    void initializeControllers(user){
+      if(_controllersInitialized){
+        return;
+      }
+
+    userNameController.text = user.username ?? '';
+    firstNameController.text = user.firstName ?? '';
+    lastNameController.text = user.lastName ?? '';
+    emailController.text = user.email ?? '';
+    phoneController.text = user.phone ?? '';
+     addControllerListeners();
+    _controllersInitialized=true;
+    }
+
+
+    bool hasChanges = false;
+    void checkForChanges(){
+      if(!_controllersInitialized){
+        return;
+      }
+      final user = context.read<ProfileCubit>().state.userState.data!;
+       final changed =
+      userNameController.text != (user.username ?? '') ||
+      firstNameController.text != (user.firstName ?? '') ||
+      lastNameController.text != (user.lastName ?? '') ||
+      phoneController.text != (user.phone ?? '')||
+       emailController.text != (user.email ?? '');
+
+  setState(() {
+    hasChanges = changed;
+  });
+
+    }
+
+    void addControllerListeners(){
+      userNameController.addListener(checkForChanges);
+      firstNameController.addListener(checkForChanges);
+      lastNameController.addListener(checkForChanges);
+      phoneController.addListener(checkForChanges);
+      emailController.addListener(checkForChanges);
+    }
+
+      @override
+  void dispose() {
+    userNameController.dispose();
+    firstNameController.dispose();
+    lastNameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    
     final width = context.screenWidth;
     final height = context.screenHeight;
-
     return BlocBuilder<ProfileCubit, ProfileState>(
       builder: (context, state) {
         final userState = state.userState;
@@ -26,23 +94,25 @@ class ProfileBlocBuilder extends StatelessWidget {
           );
         }
 
-        if (userState.data == null) {
-          return const Center(
-            child: Text('Failed to load profile'),
-          );
-        }
+       if (userState.data == null) {
+  return const Center(
+    child: Text(UiStrings.FailedToLoadProfile),
+  );
+}
 
         final user = userState.data!;
+        initializeControllers(user);
 
         return SingleChildScrollView(
           padding: EdgeInsets.symmetric(
             horizontal: width * 0.05,
             vertical: height * 0.015,
           ),
-          child: Column(
-            children: [
+          child: Form(
+             key: _formKey,
+            child: Column(
+              children: [
               SizedBox(height: height * 0.01),
-
               // Profile picture
               CircleAvatar(
                 radius: width * 0.055,
@@ -52,49 +122,59 @@ class ProfileBlocBuilder extends StatelessWidget {
               ),
 
               SizedBox(height: height * 0.025),
-
+// Username
               // Username
-              ProfileTextField(
-                label: 'User name',
-                initialValue: user.username ?? '',
-              ),
+TextFormField(
+  controller: userNameController,
+  decoration: const InputDecoration(
+    labelText: UiStrings.UserName,
+  ),
+),
 
-              SizedBox(height: height * 0.02),
+SizedBox(height: height * 0.02),
 
-              // First name and Last name
-              Row(
-                children: [
-                  Expanded(
-                    child: ProfileTextField(
-                      label: 'First name',
-                      initialValue: user.firstName ?? '',
-                    ),
-                  ),
-                  SizedBox(width: width * 0.03),
-                  Expanded(
-                    child: ProfileTextField(
-                      label: 'Last name',
-                      initialValue: user.lastName ?? '',
-                    ),
-                  ),
-                ],
-              ),
+// First name and Last name
+Row(
+  children: [
+    Expanded(
+      child: TextFormField(
+        controller: firstNameController,
+        decoration: const InputDecoration(
+          labelText: UiStrings.FirstName,
+        ),
+      ),
+    ),
+    SizedBox(width: width * 0.03),
+    Expanded(
+      child: TextFormField(
+        controller: lastNameController,
+        decoration: const InputDecoration(
+          labelText: UiStrings.LastName,
+        ),
+      ),
+    ),
+  ],
+),
 
-              SizedBox(height: height * 0.02),
+SizedBox(height: height * 0.02),
 
-              // Email
-              ProfileTextField(
-                label: 'Email',
-                initialValue: user.email ?? '',
-              ),
+// Email
+TextFormField(
+  controller: emailController,
+  decoration: const InputDecoration(
+    labelText: UiStrings.Email,
+  ),
+),
 
-              SizedBox(height: height * 0.02),
+SizedBox(height: height * 0.02),
 
-              // Phone number
-              ProfileTextField(
-                label: 'Phone number',
-                initialValue: user.phone ?? '',
-              ),
+// Phone number
+TextFormField(
+  controller: phoneController,
+  decoration: const InputDecoration(
+    labelText: UiStrings.PhoneNumber,
+  ),
+),
 
               SizedBox(height: height * 0.04),
 
@@ -103,13 +183,22 @@ class ProfileBlocBuilder extends StatelessWidget {
                 width: double.infinity,
                 height: height * 0.06,
                 child: ElevatedButton(
-                  onPressed: () {
-                    // TODO: Update profile
-                  },
+                  onPressed: hasChanges?() {
+                    if(!_formKey.currentState!.validate()){
+                      return;
+                    }
+                    context.read<ProfileCubit>()..onEvent(
+                      EditProfileEvent(
+                        params: EditProfileParams(firstName: firstNameController.text, lastName: lastNameController.text, username: userNameController.text, phone: phoneController.text, email: emailController.text)
+                      ));
+                  }: null,
                   child: const Text(UiStrings.update),
                 ),
               ),
+              
             ],
+            ),
+            
           ),
         );
       },
