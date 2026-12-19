@@ -128,6 +128,8 @@ class StartExamScreen extends StatelessWidget {
                           examId: exam.id,
                           durationMinutes: exam.duration,
                           examTitle: exam.title,
+                          subjectName: subjectName,
+                          subjectIcon: subjectIcon,
                         ),
                       );
                     },

@@ -2,6 +2,9 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:exam_app_team_1/config/base_response/base_rsponse.dart';
 import 'package:exam_app_team_1/config/base_state/base_state.dart';
+import 'package:exam_app_team_1/features/auth/domain/repositories/auth_repository.dart';
+import 'package:exam_app_team_1/features/home/Results/domain/entities/results_entity.dart';
+import 'package:exam_app_team_1/features/home/Results/domain/usecases/get_results_usecase.dart';
 import 'package:exam_app_team_1/features/home/questions/data/models/requests/check_answers_request.dart';
 import 'package:exam_app_team_1/features/home/questions/domain/entities/exam_result_entity.dart';
 import 'package:exam_app_team_1/features/home/questions/domain/entities/question_entity.dart';
@@ -15,22 +18,37 @@ import 'package:injectable/injectable.dart';
 class ExamCubit extends Cubit<ExamState> {
   final GetExamQuestionsUseCase _getExamQuestionsUseCase;
   final SubmitExamAnswersUseCase _submitExamAnswersUseCase;
+  final SaveLocalResultUseCase _saveLocalResultUseCase;
+  final AuthRepository _authRepository;
 
   Timer? _timer;
   int _initialDurationMinutes = 0;
   String examId = '';
   String examTitle = '';
+  String subjectName = '';
+  String subjectIcon = '';
+  ExamResultDetailEntity? lastResultDetail;
+
   int get durationMinutes => _initialDurationMinutes;
 
   ExamCubit(
     this._getExamQuestionsUseCase,
     this._submitExamAnswersUseCase,
+    this._saveLocalResultUseCase,
+    this._authRepository,
   ) : super(const ExamState());
 
   Future<void> onEvent(ExamEvents event) async {
     switch (event) {
       case LoadQuestionsEvent():
-        await _loadQuestions(event.examId, event.durationMinutes, event.examTitle);        return;
+        await _loadQuestions(
+          event.examId,
+          event.durationMinutes,
+          event.examTitle,
+          subjectName: event.subjectName,
+          subjectIcon: event.subjectIcon,
+        );
+        return;
 
       case SelectAnswerEvent():
         _selectAnswer(event.questionId, event.answerKey, event.questionType);
@@ -58,10 +76,19 @@ class ExamCubit extends Cubit<ExamState> {
     }
   }
 
-  Future<void> _loadQuestions(String examId, int durationMinutes, String examTitle) async {
+  Future<void> _loadQuestions(
+    String examId,
+    int durationMinutes,
+    String examTitle, {
+    String subjectName = '',
+    String subjectIcon = '',
+  }) async {
     this.examId = examId;
     this.examTitle = examTitle;
+    this.subjectName = subjectName;
+    this.subjectIcon = subjectIcon;
     _initialDurationMinutes = durationMinutes;
+    lastResultDetail = null;
     _timer?.cancel();
 
     emit(state.copyWith(
@@ -198,21 +225,73 @@ class ExamCubit extends Cubit<ExamState> {
     final request = CheckAnswersRequest(answers: answerInputs);
     final response = await _submitExamAnswersUseCase(request);
 
+    ExamResultEntity resultEntity;
+
     switch (response) {
       case SuccessBaseResponse<ExamResultEntity>():
+        resultEntity = response.data;
         emit(state.copyWith(
           isFinished: true,
-          submitState: BaseState(data: response.data),
-          result: response.data,
+          submitState: BaseState(data: resultEntity),
+          result: resultEntity,
         ));
 
       case ErrorBaseResponse<ExamResultEntity>():
-        final localResult = _computeLocalResult();
+        resultEntity = _computeLocalResult();
         emit(state.copyWith(
           isFinished: true,
-          submitState: BaseState(data: localResult),
-          result: localResult,
+          submitState: BaseState(data: resultEntity),
+          result: resultEntity,
         ));
+    }
+
+    lastResultDetail = _buildExamResultDetail(resultEntity);
+
+    _saveResultLocally(lastResultDetail!);
+  }
+
+  ExamResultDetailEntity _buildExamResultDetail(ExamResultEntity resultEntity) {
+    final questionDetails = state.questions.map((q) {
+      final selected = state.selectedAnswers[q.id] ?? [];
+      final answerOptions = q.answers.map((a) {
+        return AnswerOptionDetailEntity(
+          key: a.key,
+          text: a.answer,
+        );
+      }).toList();
+
+      return QuestionResultDetailEntity(
+        id: q.id,
+        text: q.question,
+        answers: answerOptions,
+        selectedAnswers: selected,
+        correctAnswer: q.correct,
+      );
+    }).toList();
+
+    return ExamResultDetailEntity(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      examId: examId,
+      examTitle: examTitle.isNotEmpty ? examTitle : 'Exam',
+      subjectName: subjectName.isNotEmpty ? subjectName : 'Subject',
+      subjectIcon: subjectIcon.isNotEmpty ? subjectIcon : null,
+      duration: _initialDurationMinutes,
+      date: DateTime.now().toIso8601String(),
+      score: resultEntity.score,
+      correctCount: resultEntity.correct,
+      wrongCount: resultEntity.wrong,
+      totalQuestions: resultEntity.total,
+      questions: questionDetails,
+    );
+  }
+
+  Future<void> _saveResultLocally(ExamResultDetailEntity detail) async {
+    try {
+      final userId = await _authRepository.getUserId();
+      if (userId == null || userId.isEmpty) return;
+
+      await _saveLocalResultUseCase(userId, detail);
+    } catch (_) {
     }
   }
 

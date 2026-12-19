@@ -6,11 +6,15 @@ final class LoadQuestionsEvent extends ExamEvents {
   final String examId;
   final int durationMinutes;
   final String examTitle;
+  final String subjectName;
+  final String subjectIcon;
 
   LoadQuestionsEvent({
     required this.examId,
     required this.durationMinutes,
     this.examTitle = '',
+    this.subjectName = '',
+    this.subjectIcon = '',
   });
 }
 
