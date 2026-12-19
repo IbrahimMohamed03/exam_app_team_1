@@ -12,6 +12,9 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
 
+  hive_ce: ^2.25.0
+  hive_ce_flutter: ^2.3.0
+
   # Networking
   dio: ^5.4.0
   pretty_dio_logger: ^1.4.0
@@ -43,6 +46,8 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   mockito: ^5.4.4
+
+  hive_ce_generator: ^1.9.0
 
   # Code Generation
   build_runner: ^2.6.0

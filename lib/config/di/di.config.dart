@@ -13,7 +13,6 @@
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
-import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 import '../../core/storage/token_storage.dart' as _i1001;
 import '../../features/auth/api/api_clients/auth_api_client.dart' as _i775;
@@ -96,29 +95,22 @@ import '../../features/home/subject_exams/presentation/cubit/subject_exams_view_
     as _i697;
 import '../dio/auth_interceptor.dart' as _i839;
 import '../dio/dio.dart' as _i889;
-import 'storage_module.dart' as _i371;
 
 extension GetItInjectableX on _i174.GetIt {
-  // initializes the registration of main-scope dependencies inside of GetIt
-  Future<_i174.GetIt> init({
+  _i174.GetIt init({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
-  }) async {
+  }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
-    final storageModule = _$StorageModule();
     final dioModule = _$DioModule();
-    await gh.factoryAsync<_i460.SharedPreferences>(
-      () => storageModule.sharedPreferences,
-      preResolve: true,
-    );
     gh.lazySingleton<_i1001.TokenStorage>(() => _i1001.TokenStorage());
     gh.lazySingleton<_i839.AuthInterceptor>(
       () => _i839.AuthInterceptor(gh<_i1001.TokenStorage>()),
     );
-    gh.singleton<_i361.Dio>(() => dioModule.dio(gh<_i839.AuthInterceptor>()));
     gh.lazySingleton<_i1006.ResultsLocalDataSource>(
-      () => _i507.ResultsLocalDataSourceImpl(gh<_i460.SharedPreferences>()),
+      () => _i507.ResultsLocalDataSourceImpl(),
     );
+    gh.singleton<_i361.Dio>(() => dioModule.dio(gh<_i839.AuthInterceptor>()));
     gh.lazySingleton<_i775.AuthApiClient>(
       () => _i775.AuthApiClient(gh<_i361.Dio>()),
     );
@@ -243,7 +235,5 @@ extension GetItInjectableX on _i174.GetIt {
     return this;
   }
 }
-
-class _$StorageModule extends _i371.StorageModule {}
 
 class _$DioModule extends _i889.DioModule {}

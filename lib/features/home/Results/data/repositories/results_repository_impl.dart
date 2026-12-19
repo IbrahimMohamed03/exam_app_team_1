@@ -1,7 +1,7 @@
 import 'package:exam_app_team_1/config/base_response/base_rsponse.dart';
 import 'package:exam_app_team_1/core/utils/safe_call.dart';
 import 'package:exam_app_team_1/features/home/Results/data/datasources/results_data_source.dart';
-import 'package:exam_app_team_1/features/home/Results/data/models/local_exam_result_model.dart';
+import 'package:exam_app_team_1/features/home/Results/data/models/local/local_exam_result_model.dart';
 import 'package:exam_app_team_1/features/home/Results/domain/entities/results_entity.dart';
 import 'package:exam_app_team_1/features/home/Results/domain/repositories/results_repository.dart';
 import 'package:injectable/injectable.dart';
