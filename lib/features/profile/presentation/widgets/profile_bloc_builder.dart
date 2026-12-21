@@ -91,7 +91,7 @@ class _ProfileBlocBuilderState extends State<ProfileBlocBuilder> {
     final width = context.screenWidth;
     final height = context.screenHeight;
     final theme = Theme.of(context);
-    return BlocBuilder<ProfileCubit, ProfileState>(
+    return BlocConsumer<ProfileCubit, ProfileState>(
       builder: (context, state) {
         final userState = state.userState;
 
@@ -122,7 +122,7 @@ class _ProfileBlocBuilderState extends State<ProfileBlocBuilder> {
               SizedBox(height: height * 0.01),
               // Profile picture
               CircleAvatar(
-                radius: width * 0.055,
+                radius: width * 0.075,
                 backgroundImage: const AssetImage(
                   AssetImages.profile,
                 ),
@@ -188,32 +188,24 @@ TextFormField(
 SizedBox(height: height * 0.02),
 
 // Phone number
-Row(
-  children: [
-   Expanded(
-      child: TextFormField(
-        initialValue: UiStrings.stars,
-        readOnly: true,
-        obscureText: true,
-        decoration:  InputDecoration(
-          suffix: InkWell(
+TextFormField(
+  initialValue: UiStrings.stars,
+  readOnly: true,
+  obscureText: true,
+  decoration: InputDecoration(
+    suffix: InkWell(
       onTap: () {
-  context.push(Routes.profileChangePassword);
-},
+        context.push(Routes.profileChangePassword);
+      },
       child: Text(
         UiStrings.change,
         style: theme.textTheme.titleLarge?.copyWith(
-          fontWeight: FontWeight.w600
+          fontWeight: FontWeight.w600,
         ),
       ),
     ),
-          labelText: UiStrings.password,
-        ),
-      ),
-    ),
-    const SizedBox(width: 12),
-    
-  ],
+    labelText: UiStrings.password,
+  ),
 ),
  SizedBox(height: context.screenHeight * 0.02),
 // Phone number
@@ -252,6 +244,23 @@ TextFormField(
             
           ),
         );
+      }, 
+      listener: (BuildContext context, ProfileState state) {  
+        if(state.userState.isSuccess){
+          ScaffoldMessenger.of(context)..hideCurrentSnackBar()..showSnackBar(
+           SnackBar( content: Text('Profile updated successfully!'),
+            backgroundColor: Colors.green,));
+        }
+         if (state.userState.errMsg!=null) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(state.userState.errMsg ?? 'Something went wrong!'),
+            backgroundColor: Colors.red,
+          ),
+        );
+    }
       },
     );
   }
