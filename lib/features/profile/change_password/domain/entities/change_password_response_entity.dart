@@ -1,5 +1,7 @@
 
-class ChangePasswordResponseEntity {
+import 'package:equatable/equatable.dart';
+
+class ChangePasswordResponseEntity extends Equatable{
    
     final String message;
     final String token;
@@ -9,5 +11,6 @@ class ChangePasswordResponseEntity {
         required this.token,
     });
 
-   
+   @override
+   List<Object> get props=>[message,token];
 }
