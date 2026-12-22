@@ -27,6 +27,7 @@ import '../../features/auth/domain/usecases/check_login_status_usecase.dart'
 import '../../features/auth/domain/usecases/forgot_password_usecase.dart'
     as _i560;
 import '../../features/auth/domain/usecases/login_usecase.dart' as _i188;
+import '../../features/auth/domain/usecases/logout_usecase.dart' as _i48;
 import '../../features/auth/domain/usecases/register_usecase.dart' as _i941;
 import '../../features/auth/domain/usecases/reset_password_usecase.dart'
     as _i474;
@@ -84,8 +85,31 @@ import '../../features/home/subject_exams/presentation/cubit/subject_exams_view_
 import '../../features/profile/api/api_clients/profile_client.dart' as _i945;
 import '../../features/profile/api/datasources/profile_data_source_imp.dart'
     as _i481;
+import '../../features/profile/change_password/api/api_clients/change_password_api_client.dart'
+    as _i233;
+import '../../features/profile/change_password/api/datasources/change_password_datasource_imp.dart'
+    as _i882;
+import '../../features/profile/change_password/data/datasources/change_password_datasource.dart'
+    as _i505;
+import '../../features/profile/change_password/data/repositories/change_password_repository_imp.dart'
+    as _i587;
+import '../../features/profile/change_password/domain/repositories/change_password_repository.dart'
+    as _i586;
+import '../../features/profile/change_password/domain/usecases/change_password_usecase.dart'
+    as _i210;
+import '../../features/profile/change_password/presentation/cubit/profile_change_password_view_model.dart'
+    as _i321;
 import '../../features/profile/data/datasources/profile_data_source.dart'
     as _i406;
+import '../../features/profile/data/repositories/profile_repository_imp.dart'
+    as _i280;
+import '../../features/profile/domain/repositories/profile_repository.dart'
+    as _i894;
+import '../../features/profile/domain/usecases/edit_profile_usecase.dart'
+    as _i993;
+import '../../features/profile/domain/usecases/get_profile_usecase.dart'
+    as _i965;
+import '../../features/profile/presentation/cubit/profile_cubit.dart' as _i36;
 import '../dio/auth_interceptor.dart' as _i839;
 import '../dio/dio.dart' as _i889;
 
@@ -117,6 +141,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i945.ProfileApiClient>(
       () => _i945.ProfileApiClient(gh<_i361.Dio>()),
     );
+    gh.factory<_i233.ChangePasswordApiClient>(
+      () => _i233.ChangePasswordApiClient(gh<_i361.Dio>()),
+    );
     gh.lazySingleton<_i692.QuestionsDataSource>(
       () => _i105.QuestionsDataSourceImpl(gh<_i720.QuestionsApiClient>()),
     );
@@ -135,6 +162,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i406.ProfileDataSource>(
       () => _i481.ProfileDataSourceImp(gh<_i945.ProfileApiClient>()),
     );
+    gh.factory<_i505.ChangePasswordDatasource>(
+      () => _i882.ChangePasswordDatasourceImp(
+        gh<_i233.ChangePasswordApiClient>(),
+      ),
+    );
     gh.lazySingleton<_i787.AuthRepository>(
       () => _i153.AuthRepositoryImpl(
         gh<_i933.AuthDataSource>(),
@@ -144,11 +176,22 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1007.HomeRepository>(
       () => _i429.HomeRepositoryImpl(gh<_i729.HomeDataSource>()),
     );
+    gh.lazySingleton<_i894.ProfileRepository>(
+      () => _i280.ProfileRepositoryImp(gh<_i406.ProfileDataSource>()),
+    );
     gh.lazySingleton<_i189.GetExamQuestionsUseCase>(
       () => _i189.GetExamQuestionsUseCase(gh<_i357.QuestionsRepository>()),
     );
     gh.lazySingleton<_i751.SubmitExamAnswersUseCase>(
       () => _i751.SubmitExamAnswersUseCase(gh<_i357.QuestionsRepository>()),
+    );
+    gh.factory<_i586.ChangePasswordRepository>(
+      () => _i587.ChangePasswordRepositoryImp(
+        gh<_i505.ChangePasswordDatasource>(),
+      ),
+    );
+    gh.factory<_i48.LogoutUsecase>(
+      () => _i48.LogoutUsecase(gh<_i787.AuthRepository>()),
     );
     gh.lazySingleton<_i724.CheckLoginStatusUsecase>(
       () => _i724.CheckLoginStatusUsecase(gh<_i787.AuthRepository>()),
@@ -168,14 +211,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i694.VerifyResetCodeUsecase>(
       () => _i694.VerifyResetCodeUsecase(gh<_i787.AuthRepository>()),
     );
-    gh.factory<_i546.AuthCubit>(
-      () => _i546.AuthCubit(
-        gh<_i188.LoginUsecase>(),
-        gh<_i941.RegisterUsecase>(),
-      ),
+    gh.lazySingleton<_i965.GetProfileUsecase>(
+      () => _i965.GetProfileUsecase(gh<_i894.ProfileRepository>()),
+    );
+    gh.factory<_i993.EditProfileUseCase>(
+      () => _i993.EditProfileUseCase(gh<_i894.ProfileRepository>()),
     );
     gh.lazySingleton<_i171.SubjectExamsRepository>(
       () => _i516.SubjectExamsRepositoryImp(gh<_i852.SubjectExamsDataSource>()),
+    );
+    gh.factory<_i586.ChangePasswordRepository>(
+      () => _i587.ChangePasswordRepositoryImp(
+        gh<_i505.ChangePasswordDatasource>(),
+        gh<_i1001.TokenStorage>(),
+      ),
     );
     gh.lazySingleton<_i158.GetSubjectExamsUsecase>(
       () => _i158.GetSubjectExamsUsecase(gh<_i171.SubjectExamsRepository>()),
@@ -184,6 +233,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i117.ExamCubit(
         gh<_i189.GetExamQuestionsUseCase>(),
         gh<_i751.SubmitExamAnswersUseCase>(),
+      ),
+    );
+    gh.factory<_i36.ProfileCubit>(
+      () => _i36.ProfileCubit(
+        gh<_i965.GetProfileUsecase>(),
+        editProfileUsecase: gh<_i993.EditProfileUseCase>(),
       ),
     );
     gh.factory<_i344.ForgotPasswordCubit>(
@@ -199,8 +254,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i697.SubjectExamsCubit>(
       () => _i697.SubjectExamsCubit(gh<_i158.GetSubjectExamsUsecase>()),
     );
+    gh.factory<_i210.ChangePasswordUsecase>(
+      () => _i210.ChangePasswordUsecase(gh<_i586.ChangePasswordRepository>()),
+    );
     gh.factory<_i22.SplashCubit>(
       () => _i22.SplashCubit(gh<_i724.CheckLoginStatusUsecase>()),
+    );
+    gh.factory<_i546.AuthCubit>(
+      () => _i546.AuthCubit(
+        gh<_i188.LoginUsecase>(),
+        gh<_i941.RegisterUsecase>(),
+        gh<_i48.LogoutUsecase>(),
+      ),
+    );
+    gh.factory<_i321.ProfileChangePasswordCubit>(
+      () => _i321.ProfileChangePasswordCubit(
+        changePasswordUsecase: gh<_i210.ChangePasswordUsecase>(),
+      ),
     );
     gh.factory<_i481.HomeCubit>(
       () => _i481.HomeCubit(gh<_i128.GetSubjectsUsecase>()),

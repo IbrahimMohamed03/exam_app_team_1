@@ -1,3 +1,4 @@
+
 import 'package:bloc/bloc.dart';
 import 'package:exam_app_team_1/config/base_response/base_rsponse.dart';
 import 'package:exam_app_team_1/config/base_state/base_state.dart';
@@ -14,15 +15,17 @@ import 'package:injectable/injectable.dart';
 
 @Injectable()
 class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
+  static const bool useDummyData = true;
+
   final ForgotPasswordUsecase forgotPasswordUsecase;
   final VerifyResetCodeUsecase verifyResetCodeUsecase;
   final ResetPasswordUsecase resetPasswordUsecase;
 
   ForgotPasswordCubit(
-      this.forgotPasswordUsecase,
-      this.verifyResetCodeUsecase,
-      this.resetPasswordUsecase,
-      ) : super(ForgotPasswordState());
+    this.forgotPasswordUsecase,
+    this.verifyResetCodeUsecase,
+    this.resetPasswordUsecase,
+  ) : super(ForgotPasswordState());
 
   void onEvent(ForgotPasswordEvents event) async {
     switch (event) {
@@ -43,8 +46,25 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
   Future<void> _forgotPassword(String email) async {
     emit(state.copyWith(
       email: email,
-      forgotPasswordState: BaseState<ForgetPasswordResponse>(isLoading: true),
+      forgotPasswordState: BaseState<ForgetPasswordResponse>(
+        isLoading: true,
+      ),
     ));
+
+    if (useDummyData) {
+      await Future.delayed(const Duration(seconds: 1));
+
+      emit(state.copyWith(
+        forgotPasswordState: BaseState<ForgetPasswordResponse>(
+          data: ForgetPasswordResponse(
+            statusMsg: 'success',
+            message: 'Reset code sent successfully',
+            token: 'dummy_token',
+          ),
+        ),
+      ));
+      return;
+    }
 
     final response = await forgotPasswordUsecase(
       ForgotPasswordParams(email: email),
@@ -69,8 +89,33 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
 
   Future<void> _verifyResetCode(String resetCode) async {
     emit(state.copyWith(
-      verifyCodeState: BaseState<ForgetPasswordResponse>(isLoading: true),
+      verifyCodeState: BaseState<ForgetPasswordResponse>(
+        isLoading: true,
+      ),
     ));
+
+    if (useDummyData) {
+      await Future.delayed(const Duration(seconds: 1));
+
+      if (resetCode == '123456') {
+        emit(state.copyWith(
+          verifyCodeState: BaseState<ForgetPasswordResponse>(
+            data: ForgetPasswordResponse(
+              statusMsg: 'success',
+              message: 'Reset code verified successfully',
+              token: 'dummy_token',
+            ),
+          ),
+        ));
+      } else {
+        emit(state.copyWith(
+          verifyCodeState: BaseState<ForgetPasswordResponse>(
+            errMsg: 'Invalid reset code. Use 123456.',
+          ),
+        ));
+      }
+      return;
+    }
 
     final response = await verifyResetCodeUsecase(
       VerifyResetCodeParams(resetCode: resetCode),
@@ -95,8 +140,25 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
 
   Future<void> _resetPassword(String newPassword) async {
     emit(state.copyWith(
-      resetPasswordState: BaseState<ForgetPasswordResponse>(isLoading: true),
+      resetPasswordState: BaseState<ForgetPasswordResponse>(
+        isLoading: true,
+      ),
     ));
+
+    if (useDummyData) {
+      await Future.delayed(const Duration(seconds: 1));
+
+      emit(state.copyWith(
+        resetPasswordState: BaseState<ForgetPasswordResponse>(
+          data: ForgetPasswordResponse(
+            statusMsg: 'success',
+            message: 'Password reset successfully',
+            token: 'dummy_token',
+          ),
+        ),
+      ));
+      return;
+    }
 
     final response = await resetPasswordUsecase(
       ResetPasswordParams(

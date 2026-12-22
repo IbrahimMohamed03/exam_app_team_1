@@ -50,3 +50,8 @@ app.*.map.json
 *.g.dart
 *.freezed.dart
 *.config.dart
+# Unused platforms
+/linux/
+/macos/
+/web/
+/windows/
