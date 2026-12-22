@@ -190,6 +190,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i505.ChangePasswordDatasource>(),
       ),
     );
+    gh.factory<_i48.LogoutUsecase>(
+      () => _i48.LogoutUsecase(gh<_i787.AuthRepository>()),
+    );
     gh.lazySingleton<_i724.CheckLoginStatusUsecase>(
       () => _i724.CheckLoginStatusUsecase(gh<_i787.AuthRepository>()),
     );

@@ -1,7 +1,8 @@
 
 import 'package:exam_app_team_1/features/auth/domain/repositories/auth_repository.dart';
+import 'package:injectable/injectable.dart';
 
-
+@Injectable()
 class LogoutUsecase {
   final AuthRepository authRepository;
 
