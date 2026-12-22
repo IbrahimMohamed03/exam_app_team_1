@@ -16,5 +16,7 @@ abstract class ProfileApiClient {
   Future<ProfileModel>getProfileData();
 
   @PUT(AppEndpoints.editProfile)
-  Future<ProfileModel>editProfileData();
+  Future<ProfileModel>editProfileData(
+    @Body()Map<String,dynamic>body
+  );
 }
