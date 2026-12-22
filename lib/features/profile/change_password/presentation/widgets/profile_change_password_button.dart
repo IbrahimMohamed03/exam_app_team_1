@@ -1,18 +1,17 @@
 
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
-import 'package:exam_app_team_1/features/profile/change_password/presentation/cubit/profile_change_password_state.dart';
-import 'package:exam_app_team_1/features/profile/change_password/presentation/cubit/profile_change_password_view_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
+
 
 class ProfileChangePasswordButton extends StatelessWidget {
   const ProfileChangePasswordButton({
     super.key,
     required this.onPressed,
+    required this.isLoading,
   });
 
   final VoidCallback onPressed;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {

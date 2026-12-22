@@ -1,8 +1,6 @@
 import 'package:exam_app_team_1/config/routing/routes.dart';
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
-import 'package:exam_app_team_1/features/auth/presentation/cubit/forgot_password/forgot_password_cubit.dart';
-import 'package:exam_app_team_1/features/auth/presentation/cubit/forgot_password/forgot_password_state.dart';
 import 'package:exam_app_team_1/features/profile/change_password/presentation/cubit/profile_change_password_state.dart';
 import 'package:exam_app_team_1/features/profile/change_password/presentation/cubit/profile_change_password_view_model.dart';
 import 'package:exam_app_team_1/features/profile/change_password/presentation/widgets/profile_change_password_form.dart';
@@ -15,33 +13,41 @@ class ProfileChangePasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<ProfileChangePasswordCubit, ProfileChangePasswordState>(
+    return BlocConsumer<ProfileChangePasswordCubit,
+        ProfileChangePasswordState>(
       listenWhen: (previous, current) =>
-      previous.profileChangePasswordState != current.profileChangePasswordState,
-      listener: (context, state) {
-        final resetState = state.profileChangePasswordState;
+          previous.profileChangePasswordState !=
+          current.profileChangePasswordState,
 
-        if (resetState.errMsg != null) {
+      listener: (context, state) {
+        final passwordState = state.profileChangePasswordState;
+
+        if (passwordState.errMsg != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(resetState.errMsg!),
+              content: Text(passwordState.errMsg!),
               backgroundColor: Colors.red,
             ),
           );
-        } else if (resetState.data != null) {
+        } else if (passwordState.isSuccess) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text(
-                UiStrings.PasswordResetSuccess,
-              ),
+              content: Text('Password changed successfully'),
               backgroundColor: AppColors.success,
             ),
           );
 
-          context.go(Routes.login);
+          context.go(Routes.profile);
         }
       },
-     child: const ProfileChangePasswordForm(),
+
+      buildWhen: (previous, current) =>
+          previous.profileChangePasswordState.isLoading !=
+          current.profileChangePasswordState.isLoading,
+
+      builder: (context, state) {
+        return const ProfileChangePasswordForm();
+      },
     );
   }
 }

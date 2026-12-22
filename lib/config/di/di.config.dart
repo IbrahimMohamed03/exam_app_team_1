@@ -220,6 +220,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i171.SubjectExamsRepository>(
       () => _i516.SubjectExamsRepositoryImp(gh<_i852.SubjectExamsDataSource>()),
     );
+    gh.factory<_i586.ChangePasswordRepository>(
+      () => _i587.ChangePasswordRepositoryImp(
+        gh<_i505.ChangePasswordDatasource>(),
+        gh<_i1001.TokenStorage>(),
+      ),
+    );
     gh.lazySingleton<_i158.GetSubjectExamsUsecase>(
       () => _i158.GetSubjectExamsUsecase(gh<_i171.SubjectExamsRepository>()),
     );
