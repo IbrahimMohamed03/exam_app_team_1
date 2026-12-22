@@ -1,14 +1,14 @@
+import 'package:exam_app_team_1/config/routing/args/answers_screen_arguments.dart';
+import 'package:exam_app_team_1/config/routing/args/exam_screen_arguments.dart';
 import 'package:exam_app_team_1/config/routing/routes.dart';
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/cubit/exam_cubit.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/cubit/exam_events.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/cubit/exam_state.dart';
-import 'package:exam_app_team_1/features/home/questions/presentation/widgets/answers_review_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:exam_app_team_1/config/routing/args/exam_screen_arguments.dart';
 
 class ScoreScreen extends StatelessWidget {
   const ScoreScreen({super.key});
@@ -27,6 +27,8 @@ class ScoreScreen extends StatelessWidget {
         examId: cubit.examId,
         durationMinutes: cubit.durationMinutes,
         examTitle: cubit.examTitle,
+        subjectName: cubit.subjectName,
+        subjectIcon: cubit.subjectIcon,
       ),
     );
   }
@@ -217,22 +219,14 @@ class ScoreScreen extends StatelessWidget {
                         height: 48,
                         child: ElevatedButton(
                           onPressed: () {
-                            showModalBottomSheet(
-                              context: context,
-                              isScrollControlled: true,
-                              shape: const RoundedRectangleBorder(
-                                borderRadius: BorderRadius.vertical(
-                                  top: Radius.circular(20),
-                                ),
-                              ),
-                              builder: (_) => SizedBox(
-                                height: MediaQuery.of(context).size.height * 0.8,
-                                child: AnswersReviewSheet(
-                                  questions: state.questions,
-                                  selectedAnswers: state.selectedAnswers,
-                                ),
-                              ),
-                            );
+                            final cubit = context.read<ExamCubit>();
+                            final detail = cubit.lastResultDetail;
+                            if (detail != null) {
+                              context.push(
+                                Routes.answers,
+                                extra: AnswersScreenArgs(result: detail),
+                              );
+                            }
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.primary,
@@ -274,8 +268,6 @@ class ScoreScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-
-                  // const SizedBox(height: 16),
                 ],
               ),
             );
