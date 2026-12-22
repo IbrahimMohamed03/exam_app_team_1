@@ -1,5 +1,6 @@
 class UiStrings {
   UiStrings._();
+  static const String passwordChanged = 'Password changed successfully';
   static const String EnterCurrentPassword = 'Enter the current password';
   static const String update = 'Update';
   static const String stars = '*******';

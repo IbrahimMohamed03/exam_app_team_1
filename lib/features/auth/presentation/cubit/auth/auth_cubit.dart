@@ -71,7 +71,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> _logout() async {
   emit(state.copyWith(
-    userState: const BaseState(isLoading: true),
+    userState:  state.userState.copyWith(isLoading: true),
   ));
 
   await _logoutUsecase();
