@@ -1,10 +1,11 @@
+import 'package:exam_app_team_1/config/regex/regex_handler.dart';
 import 'package:exam_app_team_1/config/routing/routes.dart';
 import 'package:exam_app_team_1/core/constants/media_query.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
 import 'package:exam_app_team_1/features/auth/presentation/widgets/login/login_bloc_builder.dart';
 import 'package:exam_app_team_1/features/auth/presentation/widgets/login/login_options_row.dart';
 import 'package:exam_app_team_1/features/auth/presentation/widgets/login/login_password_field.dart';
-import 'package:exam_app_team_1/features/auth/presentation/widgets/regex_handler.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
