@@ -6,6 +6,7 @@ part 'base_state.freezed.dart';
 abstract class BaseState<T> with _$BaseState<T> {
   const factory BaseState({
     @Default(false) bool isLoading,
+    @Default(false) bool isSuccess,
     String? errMsg,
     T? data,
   }) = _BaseState<T>;

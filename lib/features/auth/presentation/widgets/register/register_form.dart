@@ -1,11 +1,10 @@
+import 'package:exam_app_team_1/config/regex/regex_handler.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
 import 'package:exam_app_team_1/features/auth/domain/params/register_params.dart';
-import 'package:exam_app_team_1/features/auth/presentation/widgets/regex_handler.dart';
 import 'package:exam_app_team_1/core/constants/media_query.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
 import 'package:exam_app_team_1/features/auth/presentation/cubit/auth/auth_cubit.dart';
 import 'package:exam_app_team_1/features/auth/presentation/cubit/auth/auth_events.dart';
-import 'package:exam_app_team_1/features/auth/presentation/widgets/regex_handler.dart';
 import 'package:exam_app_team_1/features/auth/presentation/widgets/register/register_email_field.dart';
 import 'package:exam_app_team_1/features/auth/presentation/widgets/register/register_header.dart';
 import 'package:exam_app_team_1/features/auth/presentation/widgets/register/register_login_link.dart';

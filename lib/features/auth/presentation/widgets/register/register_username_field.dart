@@ -1,6 +1,6 @@
 
+import 'package:exam_app_team_1/config/regex/regex_handler.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
-import 'package:exam_app_team_1/features/auth/presentation/widgets/regex_handler.dart';
 import 'package:flutter/material.dart';
 
 class RegisterUsernameField extends StatelessWidget {
