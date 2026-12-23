@@ -185,11 +185,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i751.SubmitExamAnswersUseCase>(
       () => _i751.SubmitExamAnswersUseCase(gh<_i357.QuestionsRepository>()),
     );
-    gh.factory<_i586.ChangePasswordRepository>(
-      () => _i587.ChangePasswordRepositoryImp(
-        gh<_i505.ChangePasswordDatasource>(),
-      ),
-    );
     gh.factory<_i48.LogoutUsecase>(
       () => _i48.LogoutUsecase(gh<_i787.AuthRepository>()),
     );
