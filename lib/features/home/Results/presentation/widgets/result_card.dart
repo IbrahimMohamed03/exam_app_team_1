@@ -1,26 +1,22 @@
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
-import 'package:exam_app_team_1/features/home/Results/domain/entities/results_entity.dart';
+import 'package:exam_app_team_1/features/home/Results/domain/entities/answer_option_results_entity.dart';
 import 'package:flutter/material.dart';
+
+import '../../domain/entities/exam_result_entity.dart';
 
 class ResultCard extends StatelessWidget {
   final ExamResultDetailEntity result;
   final VoidCallback onTap;
 
-  const ResultCard({
-    super.key,
-    required this.result,
-    required this.onTap,
-  });
+  const ResultCard({super.key, required this.result, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return Card(
       elevation: 2,
       margin: const EdgeInsets.only(bottom: 12),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       color: AppColors.secondaryBackground,
       child: InkWell(
         onTap: onTap,

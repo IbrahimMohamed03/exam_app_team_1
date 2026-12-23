@@ -1,7 +1,9 @@
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
-import 'package:exam_app_team_1/features/home/Results/domain/entities/results_entity.dart';
+import 'package:exam_app_team_1/features/home/Results/domain/entities/answer_option_results_entity.dart';
 import 'package:exam_app_team_1/features/home/Results/presentation/widgets/answer_option_tile.dart';
 import 'package:flutter/material.dart';
+
+import '../../domain/entities/question_result_entity.dart';
 
 class AnswerQuestionCard extends StatelessWidget {
   final int questionIndex;
@@ -21,9 +23,7 @@ class AnswerQuestionCard extends StatelessWidget {
     return Card(
       elevation: 2,
       margin: const EdgeInsets.only(bottom: 16),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       color: AppColors.background,
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -41,7 +41,8 @@ class AnswerQuestionCard extends StatelessWidget {
             const SizedBox(height: 14),
             ...question.answers.map((answer) {
               final isSelected = question.selectedAnswers.contains(answer.key);
-              final isCorrectOption = correctKeys.contains(answer.key) ||
+              final isCorrectOption =
+                  correctKeys.contains(answer.key) ||
                   question.correctAnswer == answer.key;
 
               return AnswerOptionTile(

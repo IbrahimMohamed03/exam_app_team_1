@@ -1,6 +1,8 @@
 import 'package:exam_app_team_1/features/home/Results/data/models/local/local_question_detail_model.dart';
-import 'package:exam_app_team_1/features/home/Results/domain/entities/results_entity.dart';
+import 'package:exam_app_team_1/features/home/Results/domain/entities/answer_option_results_entity.dart';
 import 'package:hive_ce/hive.dart';
+
+import '../../../domain/entities/exam_result_entity.dart';
 
 part 'local_exam_result_model.g.dart';
 

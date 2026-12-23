@@ -1,30 +1,7 @@
-class AnswerOptionDetailEntity {
-  final String key;
-  final String text;
+import 'package:equatable/equatable.dart';
+import 'package:exam_app_team_1/features/home/Results/domain/entities/question_result_entity.dart';
 
-  const AnswerOptionDetailEntity({
-    required this.key,
-    required this.text,
-  });
-}
-
-class QuestionResultDetailEntity {
-  final String id;
-  final String text;
-  final List<AnswerOptionDetailEntity> answers;
-  final List<String> selectedAnswers;
-  final String? correctAnswer;
-
-  const QuestionResultDetailEntity({
-    required this.id,
-    required this.text,
-    required this.answers,
-    required this.selectedAnswers,
-    this.correctAnswer,
-  });
-}
-
-class ExamResultDetailEntity {
+class ExamResultDetailEntity extends Equatable {
   final String id;
   final String examId;
   final String examTitle;
@@ -37,6 +14,22 @@ class ExamResultDetailEntity {
   final int wrongCount;
   final int totalQuestions;
   final List<QuestionResultDetailEntity> questions;
+
+  @override
+  List<Object?> get props => [
+    id,
+    examId,
+    examTitle,
+    subjectName,
+    subjectIcon,
+    duration,
+    date,
+    score,
+    correctCount,
+    wrongCount,
+    totalQuestions,
+    questions,
+  ];
 
   const ExamResultDetailEntity({
     required this.id,

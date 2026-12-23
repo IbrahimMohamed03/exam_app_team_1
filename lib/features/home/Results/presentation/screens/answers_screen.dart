@@ -1,17 +1,16 @@
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
-import 'package:exam_app_team_1/features/home/Results/domain/entities/results_entity.dart';
+import 'package:exam_app_team_1/features/home/Results/domain/entities/answer_option_results_entity.dart';
 import 'package:exam_app_team_1/features/home/Results/presentation/widgets/answer_question_card.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../domain/entities/exam_result_entity.dart';
+
 class AnswersScreen extends StatelessWidget {
   final ExamResultDetailEntity result;
 
-  const AnswersScreen({
-    super.key,
-    required this.result,
-  });
+  const AnswersScreen({super.key, required this.result});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +20,11 @@ class AnswersScreen extends StatelessWidget {
         backgroundColor: AppColors.background,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: AppColors.textPrimary, size: 18),
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            color: AppColors.textPrimary,
+            size: 18,
+          ),
           onPressed: () => context.pop(),
         ),
         title: const Text(

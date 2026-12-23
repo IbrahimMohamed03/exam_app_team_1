@@ -1,6 +1,8 @@
 import 'package:exam_app_team_1/features/home/Results/data/models/local/local_answer_option_model.dart';
-import 'package:exam_app_team_1/features/home/Results/domain/entities/results_entity.dart';
+import 'package:exam_app_team_1/features/home/Results/domain/entities/answer_option_results_entity.dart';
 import 'package:hive_ce/hive.dart';
+
+import '../../../domain/entities/question_result_entity.dart';
 
 part 'local_question_detail_model.g.dart';
 
@@ -36,12 +38,14 @@ class LocalQuestionDetailModel {
   }
 
   factory LocalQuestionDetailModel.fromDomain(
-      QuestionResultDetailEntity entity) {
+    QuestionResultDetailEntity entity,
+  ) {
     return LocalQuestionDetailModel(
       id: entity.id,
       text: entity.text,
-      answers:
-          entity.answers.map((a) => LocalAnswerOptionModel.fromDomain(a)).toList(),
+      answers: entity.answers
+          .map((a) => LocalAnswerOptionModel.fromDomain(a))
+          .toList(),
       selectedAnswers: entity.selectedAnswers,
       correctAnswer: entity.correctAnswer,
     );

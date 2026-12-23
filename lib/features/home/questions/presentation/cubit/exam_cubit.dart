@@ -3,8 +3,7 @@ import 'package:bloc/bloc.dart';
 import 'package:exam_app_team_1/config/base_response/base_rsponse.dart';
 import 'package:exam_app_team_1/config/base_state/base_state.dart';
 import 'package:exam_app_team_1/features/auth/domain/repositories/auth_repository.dart';
-import 'package:exam_app_team_1/features/home/Results/domain/entities/results_entity.dart';
-import 'package:exam_app_team_1/features/home/Results/domain/usecases/get_results_usecase.dart';
+import 'package:exam_app_team_1/features/home/Results/domain/entities/answer_option_results_entity.dart';
 import 'package:exam_app_team_1/features/home/questions/data/models/requests/check_answers_request.dart';
 import 'package:exam_app_team_1/features/home/questions/domain/entities/exam_result_entity.dart';
 import 'package:exam_app_team_1/features/home/questions/domain/entities/question_entity.dart';
@@ -13,6 +12,10 @@ import 'package:exam_app_team_1/features/home/questions/domain/usecases/submit_e
 import 'package:exam_app_team_1/features/home/questions/presentation/cubit/exam_events.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/cubit/exam_state.dart';
 import 'package:injectable/injectable.dart';
+
+import '../../../Results/domain/entities/exam_result_entity.dart';
+import '../../../Results/domain/entities/question_result_entity.dart';
+import '../../../Results/domain/usecases/save_local_result_usecase.dart';
 
 @Injectable()
 class ExamCubit extends Cubit<ExamState> {

@@ -63,8 +63,14 @@ import '../../features/home/Results/data/repositories/results_repository_impl.da
     as _i259;
 import '../../features/home/Results/domain/repositories/results_repository.dart'
     as _i823;
+import '../../features/home/Results/domain/usecases/clear_local_results_usecase.dart'
+    as _i963;
+import '../../features/home/Results/domain/usecases/get_local_results_usecase.dart'
+    as _i750;
 import '../../features/home/Results/domain/usecases/get_results_usecase.dart'
     as _i763;
+import '../../features/home/Results/domain/usecases/save_local_result_usecase.dart'
+    as _i524;
 import '../../features/home/Results/presentation/cubit/results_cubit.dart'
     as _i537;
 import '../../features/home/subject/api/api_clients/home_api_client.dart'
@@ -99,6 +105,7 @@ import '../dio/auth_interceptor.dart' as _i839;
 import '../dio/dio.dart' as _i889;
 
 extension GetItInjectableX on _i174.GetIt {
+  // initializes the registration of main-scope dependencies inside of GetIt
   _i174.GetIt init({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
@@ -210,24 +217,27 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i697.SubjectExamsCubit>(
       () => _i697.SubjectExamsCubit(gh<_i158.GetSubjectExamsUsecase>()),
     );
+    gh.factory<_i963.ClearLocalResultsUseCase>(
+      () => _i963.ClearLocalResultsUseCase(gh<_i823.ResultsRepository>()),
+    );
+    gh.factory<_i750.GetLocalResultsUseCase>(
+      () => _i750.GetLocalResultsUseCase(gh<_i823.ResultsRepository>()),
+    );
     gh.factory<_i763.GetResultsUseCase>(
       () => _i763.GetResultsUseCase(gh<_i823.ResultsRepository>()),
     );
-    gh.factory<_i763.GetLocalResultsUseCase>(
-      () => _i763.GetLocalResultsUseCase(gh<_i823.ResultsRepository>()),
-    );
-    gh.factory<_i763.SaveLocalResultUseCase>(
-      () => _i763.SaveLocalResultUseCase(gh<_i823.ResultsRepository>()),
-    );
-    gh.factory<_i763.ClearLocalResultsUseCase>(
-      () => _i763.ClearLocalResultsUseCase(gh<_i823.ResultsRepository>()),
+    gh.factory<_i524.SaveLocalResultUseCase>(
+      () => _i524.SaveLocalResultUseCase(gh<_i823.ResultsRepository>()),
     );
     gh.factory<_i22.SplashCubit>(
       () => _i22.SplashCubit(gh<_i724.CheckLoginStatusUsecase>()),
     );
+    gh.factory<_i481.HomeCubit>(
+      () => _i481.HomeCubit(gh<_i128.GetSubjectsUsecase>()),
+    );
     gh.factory<_i537.ResultsCubit>(
       () => _i537.ResultsCubit(
-        gh<_i763.GetLocalResultsUseCase>(),
+        gh<_i750.GetLocalResultsUseCase>(),
         gh<_i787.AuthRepository>(),
       ),
     );
@@ -235,12 +245,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i117.ExamCubit(
         gh<_i189.GetExamQuestionsUseCase>(),
         gh<_i751.SubmitExamAnswersUseCase>(),
-        gh<_i763.SaveLocalResultUseCase>(),
+        gh<_i524.SaveLocalResultUseCase>(),
         gh<_i787.AuthRepository>(),
       ),
-    );
-    gh.factory<_i481.HomeCubit>(
-      () => _i481.HomeCubit(gh<_i128.GetSubjectsUsecase>()),
     );
     return this;
   }

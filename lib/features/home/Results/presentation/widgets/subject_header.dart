@@ -4,10 +4,7 @@ import 'package:flutter/material.dart';
 class SubjectHeader extends StatelessWidget {
   final String title;
 
-  const SubjectHeader({
-    super.key,
-    required this.title,
-  });
+  const SubjectHeader({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {

@@ -11,11 +11,7 @@ class HistorySubjectModel {
   @JsonKey(name: "icon")
   final String? icon;
 
-  const HistorySubjectModel({
-    this.id,
-    this.name,
-    this.icon,
-  });
+  const HistorySubjectModel({this.id, this.name, this.icon});
 
   factory HistorySubjectModel.fromJson(Map<String, dynamic> json) =>
       _$HistorySubjectModelFromJson(json);

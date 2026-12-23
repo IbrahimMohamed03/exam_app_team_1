@@ -52,16 +52,24 @@ class AnswerOptionTile extends StatelessWidget {
           if (isSingleChoice)
             Icon(
               isSelected
-                  ? (isCorrectOption ? Icons.radio_button_checked : Icons.cancel)
-                  : (isCorrectOption ? Icons.check_circle_outline : Icons.radio_button_unchecked),
+                  ? (isCorrectOption
+                        ? Icons.radio_button_checked
+                        : Icons.cancel)
+                  : (isCorrectOption
+                        ? Icons.check_circle_outline
+                        : Icons.radio_button_unchecked),
               color: iconColor,
               size: 20,
             )
           else
             Icon(
               isSelected
-                  ? (isCorrectOption ? Icons.check_box : Icons.disabled_by_default)
-                  : (isCorrectOption ? Icons.check_box_outlined : Icons.check_box_outline_blank),
+                  ? (isCorrectOption
+                        ? Icons.check_box
+                        : Icons.disabled_by_default)
+                  : (isCorrectOption
+                        ? Icons.check_box_outlined
+                        : Icons.check_box_outline_blank),
               color: iconColor,
               size: 20,
             ),
@@ -71,7 +79,9 @@ class AnswerOptionTile extends StatelessWidget {
               optionText,
               style: TextStyle(
                 fontSize: 15,
-                fontWeight: isSelected || isCorrectOption ? FontWeight.bold : FontWeight.normal,
+                fontWeight: isSelected || isCorrectOption
+                    ? FontWeight.bold
+                    : FontWeight.normal,
                 color: textColor,
               ),
             ),

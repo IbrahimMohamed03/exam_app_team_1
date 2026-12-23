@@ -39,7 +39,10 @@ class ResultsLocalDataSourceImpl implements ResultsLocalDataSource {
   }
 
   @override
-  Future<void> saveLocalResult(String userId, LocalExamResultModel result) async {
+  Future<void> saveLocalResult(
+    String userId,
+    LocalExamResultModel result,
+  ) async {
     final box = await _openBox(userId);
     await box.add(result);
   }

@@ -62,12 +62,17 @@ class _ResultsScreenState extends State<ResultsScreen> {
                     Text(
                       resultsState.errMsg!,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.error, fontSize: 16),
+                      style: const TextStyle(
+                        color: AppColors.error,
+                        fontSize: 16,
+                      ),
                     ),
                     const SizedBox(height: 16),
                     ElevatedButton(
                       onPressed: () {
-                        context.read<ResultsCubit>().onEvent(LoadResultsEvent());
+                        context.read<ResultsCubit>().onEvent(
+                          LoadResultsEvent(),
+                        );
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,

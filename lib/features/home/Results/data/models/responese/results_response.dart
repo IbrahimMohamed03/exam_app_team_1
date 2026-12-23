@@ -1,6 +1,8 @@
 import 'package:exam_app_team_1/features/home/Results/data/models/responese/history_item_model.dart';
-import 'package:exam_app_team_1/features/home/Results/domain/entities/results_entity.dart';
+import 'package:exam_app_team_1/features/home/Results/domain/entities/answer_option_results_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
+
+import '../../../domain/entities/exam_result_entity.dart';
 
 part 'results_response.g.dart';
 
@@ -11,10 +13,7 @@ class ResultsResponse {
   @JsonKey(name: "history")
   final List<HistoryItemModel>? history;
 
-  const ResultsResponse({
-    this.message,
-    this.history,
-  });
+  const ResultsResponse({this.message, this.history});
 
   factory ResultsResponse.fromJson(Map<String, dynamic> json) =>
       _$ResultsResponseFromJson(json);

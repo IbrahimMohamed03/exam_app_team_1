@@ -1,6 +1,8 @@
 import 'package:exam_app_team_1/features/home/Results/data/models/responese/history_exam_model.dart';
-import 'package:exam_app_team_1/features/home/Results/domain/entities/results_entity.dart';
+import 'package:exam_app_team_1/features/home/Results/domain/entities/answer_option_results_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
+
+import '../../../domain/entities/exam_result_entity.dart';
 
 part 'history_item_model.g.dart';
 
