@@ -1,6 +1,5 @@
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
-import 'package:exam_app_team_1/features/home/Results/domain/entities/answer_option_results_entity.dart';
 import 'package:exam_app_team_1/features/home/Results/presentation/widgets/answer_question_card.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
