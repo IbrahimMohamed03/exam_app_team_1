@@ -185,10 +185,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i933.AuthDataSource>(
       () => _i139.AuthDataSourceImp(gh<_i775.AuthApiClient>()),
     );
-    gh.lazySingleton<_i1006.ResultsRemoteDataSource>(
-      () => _i507.ResultsRemoteDataSourceImpl(gh<_i878.ResultsApiClient>()),
     gh.lazySingleton<_i406.ProfileDataSource>(
       () => _i481.ProfileDataSourceImp(gh<_i945.ProfileApiClient>()),
+    );
+    gh.lazySingleton<_i1006.ResultsRemoteDataSource>(
+      () => _i507.ResultsRemoteDataSourceImpl(gh<_i878.ResultsApiClient>()),
     );
     gh.factory<_i505.ChangePasswordDatasource>(
       () => _i882.ChangePasswordDatasourceImp(
@@ -218,6 +219,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1006.ResultsRemoteDataSource>(),
         gh<_i1006.ResultsLocalDataSource>(),
       ),
+    );
     gh.factory<_i48.LogoutUsecase>(
       () => _i48.LogoutUsecase(gh<_i787.AuthRepository>()),
     );
@@ -257,12 +259,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i158.GetSubjectExamsUsecase>(
       () => _i158.GetSubjectExamsUsecase(gh<_i171.SubjectExamsRepository>()),
     );
-    gh.factory<_i117.ExamCubit>(
-      () => _i117.ExamCubit(
-        gh<_i189.GetExamQuestionsUseCase>(),
-        gh<_i751.SubmitExamAnswersUseCase>(),
-      ),
-    );
     gh.factory<_i36.ProfileCubit>(
       () => _i36.ProfileCubit(
         gh<_i965.GetProfileUsecase>(),
@@ -282,6 +278,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i697.SubjectExamsCubit>(
       () => _i697.SubjectExamsCubit(gh<_i158.GetSubjectExamsUsecase>()),
     );
+    gh.factory<_i210.ChangePasswordUsecase>(
+      () => _i210.ChangePasswordUsecase(gh<_i586.ChangePasswordRepository>()),
+    );
     gh.factory<_i963.ClearLocalResultsUseCase>(
       () => _i963.ClearLocalResultsUseCase(gh<_i823.ResultsRepository>()),
     );
@@ -293,8 +292,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i524.SaveLocalResultUseCase>(
       () => _i524.SaveLocalResultUseCase(gh<_i823.ResultsRepository>()),
-    gh.factory<_i210.ChangePasswordUsecase>(
-      () => _i210.ChangePasswordUsecase(gh<_i586.ChangePasswordRepository>()),
     );
     gh.factory<_i22.SplashCubit>(
       () => _i22.SplashCubit(gh<_i724.CheckLoginStatusUsecase>()),
