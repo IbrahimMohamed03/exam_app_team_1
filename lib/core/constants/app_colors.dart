@@ -19,6 +19,8 @@ class AppColors {
 
   static const Color success = Color(0xFF00B85A);
   
+  static const Color orange = Color(0xFFF18C00);
+  
   static const Color hintTextColor = Color(0xFFA6A6A6);
 
   static const Color dontHaveAnAccount = Color(0xFF0C1015);

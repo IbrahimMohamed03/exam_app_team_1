@@ -11,5 +11,7 @@ class Routes {
   static const String startExam = '/StartExam';
   static const String examScreen = '/ExamScreen';
   static const String score = '/Score';
+  static const String results = '/Results';
+  static const String answers = '/Answers';
   static const String profileChangePassword = '/profileChangePassword';
 }

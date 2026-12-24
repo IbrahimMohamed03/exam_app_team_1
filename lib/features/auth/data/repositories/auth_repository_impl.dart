@@ -29,7 +29,6 @@ class AuthRepositoryImpl implements AuthRepository {
     return LoginRequest(email: params.email, password: params.password);
   }
 
-
   RegisterRequest RegisterParamsToRequest(RegisterParams params) {
     return RegisterRequest(
       username: params.username,
@@ -50,11 +49,12 @@ class AuthRepositoryImpl implements AuthRepository {
     switch (response) {
       case SuccessBaseResponse<AuthResponse>():
         final token = response.data.token;
+        final userEntity = response.data.user!.toDomain();
         print('DEBUG login token=${token != null ? "exists" : "null"} rememberMe=${params.rememberMe}');
         if (token != null) {
           await tokenStorage.saveToken(token, persist: params.rememberMe);
+          await tokenStorage.saveUserId(userEntity.id, persist: params.rememberMe);
         }
-        final userEntity = response.data.user!.toDomain();
         return SuccessBaseResponse<UserEntity>(userEntity);
 
       case ErrorBaseResponse<AuthResponse>():
@@ -70,10 +70,11 @@ class AuthRepositoryImpl implements AuthRepository {
     switch (response) {
       case SuccessBaseResponse<AuthResponse>():
         final token = response.data.token;
+        final userEntity = response.data.user!.toDomain();
         if (token != null) {
           await tokenStorage.saveToken(token, persist: false);
+          await tokenStorage.saveUserId(userEntity.id, persist: false);
         }
-        final userEntity = response.data.user!.toDomain();
         return SuccessBaseResponse<UserEntity>(userEntity);
 
       case ErrorBaseResponse<AuthResponse>():
@@ -109,6 +110,9 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<String?> getToken() => tokenStorage.getToken();
 
   @override
+  Future<String?> getUserId() => tokenStorage.getUserId();
+
+  @override
   Future<bool> isLoggedIn() async {
     final token = await tokenStorage.getToken();
     return token != null && token.isNotEmpty;
@@ -119,7 +123,6 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       await authDataSource.logout();
     } catch (_) {
-      // حتى لو الـ API فشل، لازم نمسح التوكن من الجهاز
     }
     await tokenStorage.clearToken();
   }

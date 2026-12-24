@@ -20,4 +20,5 @@ abstract class AuthRepository {
   Future<void> logout();
   Future<bool> isLoggedIn();
   Future<String?> getToken();
+  Future<String?> getUserId();
 }

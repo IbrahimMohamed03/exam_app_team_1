@@ -1,4 +1,5 @@
 import 'package:exam_app_team_1/config/di/di.dart';
+import 'package:exam_app_team_1/config/routing/args/answers_screen_arguments.dart';
 import 'package:exam_app_team_1/config/routing/args/exam_screen_arguments.dart';
 import 'package:exam_app_team_1/config/routing/args/start_exam_arguments.dart';
 import 'package:exam_app_team_1/config/routing/args/subject_exams_arguments.dart'
@@ -14,6 +15,11 @@ import 'package:exam_app_team_1/features/auth/presentation/screens/register_scre
 import 'package:exam_app_team_1/features/auth/presentation/screens/reset_password_screen.dart';
 import 'package:exam_app_team_1/features/auth/presentation/screens/splash_screen.dart';
 import 'package:exam_app_team_1/features/auth/presentation/screens/verification_code_screen.dart';
+import 'package:exam_app_team_1/features/fake_profile_screen.dart';
+import 'package:exam_app_team_1/features/home/Results/presentation/cubit/results_cubit.dart';
+import 'package:exam_app_team_1/features/home/Results/presentation/cubit/results_events.dart';
+import 'package:exam_app_team_1/features/home/Results/presentation/screens/answers_screen.dart';
+import 'package:exam_app_team_1/features/home/Results/presentation/screens/results_screen.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/cubit/exam_cubit.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/cubit/exam_events.dart';
 import 'package:exam_app_team_1/features/home/questions/presentation/screens/exam_screen.dart';
@@ -85,6 +91,8 @@ class AppRouter {
                 examId: args.examId,
                 durationMinutes: args.durationMinutes,
                 examTitle: args.examTitle,
+                subjectName: args.subjectName,
+                subjectIcon: args.subjectIcon,
               )),
             child: ExamScreen(
               examId: args.examId,
@@ -105,6 +113,13 @@ class AppRouter {
             );
           }
           return const ScoreScreen();
+        },
+      ),
+      GoRoute(
+        path: Routes.answers,
+        builder: (context, state) {
+          final args = state.extra as AnswersScreenArgs;
+          return AnswersScreen(result: args.result);
         },
       ),
 
@@ -141,6 +156,16 @@ class AppRouter {
             ),
           ),
           GoRoute(
+            path: Routes.results,
+            builder: (context, state) => BlocProvider(
+              create: (_) => getIt<ResultsCubit>()..onEvent(LoadResultsEvent()),
+              child: const ResultsScreen(),
+            ),
+          ),
+          GoRoute(
+            path: Routes.profile,
+            builder: (context, state) => ProfileScreen(),
+          ),
   path: Routes.profile,
   builder: (context, state) => MultiBlocProvider(
     providers: [
@@ -159,6 +184,20 @@ class AppRouter {
       ),
       GoRoute(
         path: Routes.subjectExams,
+        builder: (context, state) {
+          final args = state.extra as SubjectExamsArgs;
+          return BlocProvider(
+            create: (_) => getIt<SubjectExamsCubit>()
+              ..onEvent(GetSubjectExamsEvent(
+                subjectId: args.subjectId,
+              )),
+            child: SubjectExamsScreen(
+              subjectName: args.subjectName,
+              subjectIcon: args.subjectIcon,
+            ),
+          );
+        },
+      ),
       builder: (context,state){
  final args = state.extra as SubjectExamsArgs;
        return BlocProvider( 
