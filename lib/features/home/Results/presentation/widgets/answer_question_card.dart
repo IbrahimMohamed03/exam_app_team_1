@@ -1,9 +1,8 @@
 import 'package:exam_app_team_1/core/constants/app_colors.dart';
-import 'package:exam_app_team_1/features/home/Results/domain/entities/answer_option_results_entity.dart';
+import 'package:exam_app_team_1/core/constants/ui_strings.dart';
+import 'package:exam_app_team_1/features/home/Results/domain/entities/question_result_entity.dart';
 import 'package:exam_app_team_1/features/home/Results/presentation/widgets/answer_option_tile.dart';
 import 'package:flutter/material.dart';
-
-import '../../domain/entities/question_result_entity.dart';
 
 class AnswerQuestionCard extends StatelessWidget {
   final int questionIndex;
@@ -19,6 +18,7 @@ class AnswerQuestionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final correctKeys = question.correctAnswer?.split(',') ?? [];
     final isSingleChoice = correctKeys.length <= 1;
+    final isSkipped = question.selectedAnswers.isEmpty;
 
     return Card(
       elevation: 2,
@@ -38,6 +38,17 @@ class AnswerQuestionCard extends StatelessWidget {
                 color: AppColors.textPrimary,
               ),
             ),
+            if (isSkipped) ...[
+              const SizedBox(height: 6),
+              const Text(
+                UiStrings.NotAnswered,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.orange,
+                ),
+              ),
+            ],
             const SizedBox(height: 14),
             ...question.answers.map((answer) {
               final isSelected = question.selectedAnswers.contains(answer.key);
@@ -50,6 +61,7 @@ class AnswerQuestionCard extends StatelessWidget {
                 optionText: answer.text,
                 isSelected: isSelected,
                 isCorrectOption: isCorrectOption,
+                isSkipped: isSkipped,
                 isSingleChoice: isSingleChoice,
               );
             }),

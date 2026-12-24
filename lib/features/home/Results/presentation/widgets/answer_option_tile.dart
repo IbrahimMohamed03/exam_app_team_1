@@ -6,6 +6,7 @@ class AnswerOptionTile extends StatelessWidget {
   final String optionText;
   final bool isSelected;
   final bool isCorrectOption;
+  final bool isSkipped;
   final bool isSingleChoice;
 
   const AnswerOptionTile({
@@ -14,6 +15,7 @@ class AnswerOptionTile extends StatelessWidget {
     required this.optionText,
     required this.isSelected,
     required this.isCorrectOption,
+    this.isSkipped = false,
     required this.isSingleChoice,
   });
 
@@ -24,17 +26,37 @@ class AnswerOptionTile extends StatelessWidget {
     Color textColor = AppColors.textPrimary;
     Color iconColor = AppColors.disabledButton;
 
-    if (isCorrectOption) {
-      bg = AppColors.success.withValues(alpha: 0.12);
-      borderColor = AppColors.success;
-      textColor = AppColors.success;
-      iconColor = AppColors.success;
-    } else if (isSelected && !isCorrectOption) {
-      bg = AppColors.error.withValues(alpha: 0.12);
-      borderColor = AppColors.error;
-      textColor = AppColors.error;
-      iconColor = AppColors.error;
+    if (isSkipped) {
+      if (isCorrectOption) {
+        bg = AppColors.orange.withValues(alpha: 0.12);
+        borderColor = AppColors.orange;
+        textColor = AppColors.orange;
+        iconColor = AppColors.orange;
+      }
+    } else {
+      if (isSelected && isCorrectOption) {
+        bg = AppColors.success.withValues(alpha: 0.12);
+        borderColor = AppColors.success;
+        textColor = AppColors.success;
+        iconColor = AppColors.success;
+      } else if (isSelected && !isCorrectOption) {
+        bg = AppColors.error.withValues(alpha: 0.12);
+        borderColor = AppColors.error;
+        textColor = AppColors.error;
+        iconColor = AppColors.error;
+      } else if (!isSelected && isCorrectOption) {
+        bg = AppColors.success.withValues(alpha: 0.12);
+        borderColor = AppColors.success;
+        textColor = AppColors.success;
+        iconColor = AppColors.success;
+      }
     }
+
+    final IconData iconData = isSelected
+        ? (isSingleChoice ? Icons.radio_button_checked : Icons.check_box)
+        : (isSingleChoice
+            ? Icons.radio_button_unchecked
+            : Icons.check_box_outline_blank);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -49,30 +71,11 @@ class AnswerOptionTile extends StatelessWidget {
       ),
       child: Row(
         children: [
-          if (isSingleChoice)
-            Icon(
-              isSelected
-                  ? (isCorrectOption
-                        ? Icons.radio_button_checked
-                        : Icons.cancel)
-                  : (isCorrectOption
-                        ? Icons.check_circle_outline
-                        : Icons.radio_button_unchecked),
-              color: iconColor,
-              size: 20,
-            )
-          else
-            Icon(
-              isSelected
-                  ? (isCorrectOption
-                        ? Icons.check_box
-                        : Icons.disabled_by_default)
-                  : (isCorrectOption
-                        ? Icons.check_box_outlined
-                        : Icons.check_box_outline_blank),
-              color: iconColor,
-              size: 20,
-            ),
+          Icon(
+            iconData,
+            color: iconColor,
+            size: 20,
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
