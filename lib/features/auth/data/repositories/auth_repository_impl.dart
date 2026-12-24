@@ -7,7 +7,7 @@ import 'package:exam_app_team_1/features/auth/data/data_sources/auth_data_source
 import 'package:exam_app_team_1/features/auth/data/models/auth_response.dart';
 import 'package:exam_app_team_1/features/auth/data/models/login_request.dart';
 import 'package:exam_app_team_1/features/auth/data/models/register_request.dart';
-import 'package:exam_app_team_1/features/auth/domain/entities/user_entity.dart';
+import 'package:exam_app_team_1/config/entities/user_entity.dart';
 import 'package:exam_app_team_1/features/auth/domain/repositories/auth_repository.dart';
 
 import '../../domain/params/forgot_password_params.dart';

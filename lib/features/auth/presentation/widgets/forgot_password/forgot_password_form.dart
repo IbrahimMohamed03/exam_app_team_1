@@ -1,4 +1,5 @@
 
+import 'package:exam_app_team_1/config/regex/regex_handler.dart';
 import 'package:exam_app_team_1/core/constants/media_query.dart';
 import 'package:exam_app_team_1/core/constants/ui_strings.dart';
 import 'package:exam_app_team_1/features/auth/presentation/cubit/forgot_password/forgot_password_cubit.dart';
@@ -7,7 +8,6 @@ import 'package:exam_app_team_1/features/auth/presentation/widgets/forgot_passwo
 import 'package:exam_app_team_1/features/auth/presentation/widgets/forgot_password/forgot_password_email_field.dart';
 import 'package:exam_app_team_1/features/auth/presentation/widgets/forgot_password/forgot_password_header.dart';
 import 'package:exam_app_team_1/features/auth/presentation/widgets/forgot_password/forgot_password_title.dart';
-import 'package:exam_app_team_1/features/auth/presentation/widgets/regex_handler.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

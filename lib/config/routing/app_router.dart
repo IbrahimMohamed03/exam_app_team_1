@@ -31,6 +31,15 @@ import 'package:exam_app_team_1/features/home/subject/presentation/screens/home_
 import 'package:exam_app_team_1/features/home/subject_exams/presentation/cubit/subject_exams_event.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/presentation/cubit/subject_exams_view_model.dart';
 import 'package:exam_app_team_1/features/home/subject_exams/presentation/screens/subject_exams_screen.dart';
+import 'package:exam_app_team_1/features/profile/change_password/domain/entities/change_password_params.dart';
+import 'package:exam_app_team_1/features/profile/change_password/presentation/cubit/profile_change_password_events.dart';
+import 'package:exam_app_team_1/features/profile/change_password/presentation/cubit/profile_change_password_state.dart';
+import 'package:exam_app_team_1/features/profile/change_password/presentation/cubit/profile_change_password_view_model.dart';
+import 'package:exam_app_team_1/features/profile/change_password/presentation/screens/profile_change_password_screen.dart';
+import 'package:exam_app_team_1/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:exam_app_team_1/features/profile/presentation/cubit/profile_events.dart';
+import 'package:exam_app_team_1/features/profile/presentation/screens/profile_screen.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -157,6 +166,20 @@ class AppRouter {
             path: Routes.profile,
             builder: (context, state) => ProfileScreen(),
           ),
+  path: Routes.profile,
+  builder: (context, state) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (_) => getIt<ProfileCubit>()
+          ..onEvent(GetProfileEvent()),
+      ),
+      BlocProvider(
+        create: (_) => getIt<AuthCubit>(),
+      ),
+    ],
+    child: const ProfileScreen(),
+  ),
+),
         ],
       ),
       GoRoute(
@@ -175,6 +198,22 @@ class AppRouter {
           );
         },
       ),
+      builder: (context,state){
+ final args = state.extra as SubjectExamsArgs;
+       return BlocProvider( 
+     create: (_)=>getIt<SubjectExamsCubit>()..onEvent(GetSubjectExamsEvent(subjectId: args.subjectId,)),
+        child: SubjectExamsScreen(subjectName: args.subjectName, subjectIcon: args.subjectIcon,),);
+      }
+        ),
+
+        
+     GoRoute(
+  path: Routes.profileChangePassword,
+  builder: (context, state) => BlocProvider(
+    create: (_) => getIt<ProfileChangePasswordCubit>(),
+    child: const ProfileChangePasswordScreen(),
+  ),
+),
     ],
   );
 }

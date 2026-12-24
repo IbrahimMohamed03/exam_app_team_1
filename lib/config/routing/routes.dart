@@ -13,4 +13,5 @@ class Routes {
   static const String score = '/Score';
   static const String results = '/Results';
   static const String answers = '/Answers';
+  static const String profileChangePassword = '/profileChangePassword';
 }
