@@ -110,6 +110,7 @@ class UiStrings {
   static const String Finish = "Finish";
   static const String ExamScore = "Exam score";
   static const String NoScoreAvailable = "No score available.";
+  static const String NotAnswered = "Not answered";
   static const String currentPassword = "current password";
 
   // Profile Screen Strings

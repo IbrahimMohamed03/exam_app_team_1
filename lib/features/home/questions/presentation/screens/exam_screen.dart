@@ -131,10 +131,14 @@ class ExamScreen extends StatelessWidget {
                       const SizedBox(height: 16),
                       ElevatedButton(
                         onPressed: () {
-                          context.read<ExamCubit>().onEvent(
+                          final cubit = context.read<ExamCubit>();
+                          cubit.onEvent(
                                 LoadQuestionsEvent(
                                   examId: examId,
                                   durationMinutes: durationMinutes,
+                                  examTitle: examTitle,
+                                  subjectName: cubit.subjectName,
+                                  subjectIcon: cubit.subjectIcon,
                                 ),
                               );
                         },
