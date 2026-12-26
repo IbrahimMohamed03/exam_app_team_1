@@ -43,4 +43,4 @@ flutter run
 ```
 `build_runner` is required before the first run: the Retrofit clients, freezed models and injectable registrations are generated.
 Team
-Built with one other developers. Commit history on this repository: IbrahimMohamed03, safaa922.
+Built with one other developer. Commit history on this repository: IbrahimMohamed03, safaa922.
