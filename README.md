@@ -12,12 +12,14 @@ Sign out is defined in the API client but not yet handled in the auth cubit.
 The password recovery screens are built; only sign in and sign up are wired end to end today.
 Architecture
 Clean Architecture, one folder per feature. Each feature is split into api (Retrofit client and data source), data (models and repository implementations), domain (entities, repository contracts, use cases) and presentation (Cubit, screens, widgets).
+```
 lib/
   config/        base response and base state, DI (get_it + injectable), Dio setup, auth interceptor, shared models, routing
   core/          API endpoints, theme, utils
   features/
     auth/        api/ data/ domain/ presentation/
     home/        api/ data/ domain/ presentation/
+```
 Stack
 Flutter and Dart
 flutter_bloc (Cubit) for state management
@@ -28,15 +30,17 @@ shared_preferences for the stored token
 API
 Base URL: https://exam.elevateegy.com/api/v1/
 Endpoints used by the app:
-POST auth/signup - create an account
-POST auth/signin - sign in and receive a token
-GET auth/logout - end the session
-GET subjects - list subjects
-GET subjects/{id} - one subject with its details
+`POST auth/signup` - create an account
+`POST auth/signin` - sign in and receive a token
+`GET auth/logout` - end the session
+`GET subjects` - list subjects
+`GET subjects/{id}` - one subject with its details
 Running it
+```
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs
 flutter run
-build_runner is required before the first run: the Retrofit clients, freezed models and injectable registrations are generated.
+```
+`build_runner` is required before the first run: the Retrofit clients, freezed models and injectable registrations are generated.
 Team
 Built with two other developers. Commit history on this repository: IbrahimMohamed03, IbrahimMohammed02, safaa922.
