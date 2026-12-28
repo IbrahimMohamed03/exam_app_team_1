@@ -1,32 +1,28 @@
+import 'package:exam_app_team_1/config/di/di.dart';
 import 'package:exam_app_team_1/config/routing/app_router.dart';
-import 'package:exam_app_team_1/config/routing/routes.dart';
 import 'package:exam_app_team_1/core/theme/app_theme.dart';
-import 'package:exam_app_team_1/features/auth/presentation/widgets/login_form.dart';
 import 'package:flutter/material.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:exam_app_team_1/hive_registrar.g.dart';
 
-import 'config/di/di.dart';
-
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  Hive.registerAdapters();
   configureDependencies();
-  runApp( MyApp(appRouter: AppRouter()));
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  AppRouter appRouter;
-   MyApp({super.key,required this.appRouter});
+  const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Flutter Demo',
       theme: AppTheme.lightTheme,
       debugShowCheckedModeBanner: false,
-      initialRoute: Routes.login,
-      onGenerateRoute: appRouter.generateRoutes,
+      routerConfig: AppRouter.router,
     );
   }
 }
-

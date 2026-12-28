@@ -1,6 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 
-import 'user_model.dart';
+import '../../../../config/models/user/user_model.dart';
 
 part 'auth_response.g.dart';
 

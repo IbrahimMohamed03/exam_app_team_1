@@ -1,8 +1,7 @@
 class AppEndpoints {
   AppEndpoints._();
 
-  static const String baseUrl =
-      'https://exam.elevateegy.com/api/v1/';
+  static const String baseUrl ='https://exam.elevateegy.com/api/v1/';
 
   // Authentication
   static const String register = 'auth/signup';
@@ -24,4 +23,13 @@ class AppEndpoints {
   // Exams
   static const String addExam = 'exams';
   static const String getExams = 'exams';
+
+  // Questions
+  static const String getQuestions = 'questions';
+  static const String checkQuestions = 'questions/check';
+  static const String getQuestionsHistory = 'questions/history';
+
+  static const String editProfile ='auth/editProfile';
+  static const String profileChangePassword ='auth/changePassword';
+  
 }

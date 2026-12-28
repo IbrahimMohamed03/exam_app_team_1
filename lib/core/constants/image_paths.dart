@@ -15,4 +15,5 @@ const String base = 'assets/images/';
    static const String stateLay = '${base}state-lay .png';
    static const String stateLayer = '${base}state-layer .png';
    static const String Vector = '${base}Vector .png';
+   static const String profile = '${base}profile.jpg';
 }

@@ -46,3 +46,14 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+*.g.dart
+*.freezed.dart
+*.config.dart
+# Unused platforms
+/linux/
+/macos/
+/web/
+/windows/
+/test
+/widget_testing
