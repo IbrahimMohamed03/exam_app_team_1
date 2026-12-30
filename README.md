@@ -1,4 +1,3 @@
-[exam_app_team_1-README-2aadd22a.md](https://github.com/user-attachments/files/36990708/exam_app_team_1-README-2aadd22a.md)[Uploading exam_app_tea# Exam App
 
 A Flutter app for students: sign in, browse subjects, sit timed exams, and review your answers afterwards. Built as a team project during the Elevate Flutter bootcamp, with a Clean Architecture setup, Cubit for state, Retrofit for the API, and Hive for storing results on the device.
 
