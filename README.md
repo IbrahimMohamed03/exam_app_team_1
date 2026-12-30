@@ -1,3 +1,4 @@
+# Exam App
 
 A Flutter app for students: sign in, browse subjects, sit timed exams, and review your answers afterwards. Built as a team project during the Elevate Flutter bootcamp, with a Clean Architecture setup, Cubit for state, Retrofit for the API, and Hive for storing results on the device.
 
@@ -152,4 +153,3 @@ The app talks to `https://exam.elevateegy.com/api/v1/`, set in `lib/core/constan
 - The four instruction lines on the start exam screen are placeholder text ("Lorem ipsum dolor sit amet consectetur.") in `start_exam_screen.dart`. The screen shows the exam title and question count, but not the exam duration.
 - The results tab reads from local storage only. A remote history endpoint (`questions/history`) exists in the data layer, but the results screen does not call it.
 - The exam score falls back to a local calculation when the check-answers request fails, so an attempt is never lost.
-m_1-README-2aadd22a.md…]()
